@@ -1,8 +1,11 @@
 # Ko‘rgazma: Straight va Glass yonma-yon
 
 **[uzbtrust-design-system.vercel.app](https://uzbtrust-design-system.vercel.app)** — bitta mock sayt («Bozor» — onlayn
-do‘kon platformasi, o‘ylab topilgan) ikki tizimda: chapda Straight, o‘ngda Glass. Mazmun va xulq bir xil, farq faqat
-tizimda. Ikki yarim sinxron: aylantirish, sahifa (Sayt / Kabinet), mavzu, kabinet bo‘limi, oyna ochish va yopish.
+do‘kon platformasi, o‘ylab topilgan), o‘rtada suriladigan chiziq: chapda Straight, o‘ngda Glass (rasm tiniqlashtiruvchi
+saytlardagi «oldin / keyin» kabi). Ikki tizim bir joyda ustma-ust turadi, Straight chiziqdan o‘ngda qirqiladi —
+chiziqning ikki tomonida ham sayt ishlaydi (bosish, aylantirish, oynalar). Mazmun va xulq bir xil, farq faqat tizimda.
+Sinxron: aylantirish, sahifa (Sayt / Kabinet), mavzu, kabinet bo‘limi, oyna ochish va yopish. Chiziq sichqoncha,
+barmoq yoki klaviatura (← →, Shift bilan katta qadam) bilan suriladi.
 
 - **Sayt** (`site.html`): Ribbon, GlobalNav, LocalNav, Tile, stat-list, ChapterNav, InfoCard, Gallery, Specs,
   Accordion, forma (Field, Segmented, Notice), Modal, Toast, Footer.
@@ -16,7 +19,7 @@ tizimda. Ikki yarim sinxron: aylantirish, sahifa (Sayt / Kabinet), mavzu, kabine
 
 | Fayl | Nima |
 |---|---|
-| `index.html` | Taqqoslash qobig‘i (Straight’da) va sinxronlash |
+| `index.html` | Taqqoslash qobig‘i (Straight’da): ustma-ust ikki sayt, suriladigan chiziq, sinxronlash |
 | `site.html` · `app.html` | Shablon: `<!-- straight -->…`, `<!-- glass -->…` bloklari — faqat o‘sha tizimda; `<!-- system -->` — tizim fayllari |
 | `demo.js` · `demo.css` | Ikkala tizimdagi umumiy xulq (`window.bozor`) va ko‘rgazmaga xos joylashuv |
 

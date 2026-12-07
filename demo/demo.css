@@ -37,3 +37,26 @@
 .page .toolbar {
   margin: 20px 0 16px;
 }
+/* Fikr kartasidagi katta raqam: kartani bo‘sh qoldirmaydi. */
+.demo-big {
+  margin: auto 0 20px;
+  font-size: clamp(56px, 7vw, 88px);
+  font-weight: 600;
+  letter-spacing: var(--track-super);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.demo-big small {
+  margin-left: 10px;
+  color: var(--fg-3);
+  font-size: var(--fs-intro);
+  font-weight: 400;
+  letter-spacing: var(--track-intro);
+}
+/* Formadagi segment — o‘z kengligida (maydon kabi cho‘zilmaydi). */
+.field > .segmented {
+  align-self: flex-start;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+}

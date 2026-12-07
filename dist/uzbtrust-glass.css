@@ -5231,8 +5231,11 @@ kbd {
    --glass-blur      backdrop-filter qiymati (zaifda none)   --glass-edge        1px chet chizig‘i
    --halftone-*      fon palitrasi (glass.js o‘qiydi; JS bo‘lmasa statik gradient)
    -------------------------------------------------------------------------------------------------------- */
+/* `var()` CSS’da e’lon qilingan elementda hisoblanadi: tokenlar har mavzu doirasida (`data-theme` li blok, `.dark`)
+   qayta e’lon qilinadi — aks holda yorug‘ sahifadagi qorong‘i blok (tile, band) yorug‘ shishani meros olardi. */
 :root,
-[data-theme="light"] {
+[data-theme],
+.dark {
   --glass-card: var(--glass);
   --glass-solid-card: var(--glass-solid);
   --glass-sheet: var(--glass-nav);
@@ -5246,6 +5249,9 @@ kbd {
   --glass-sheet-card: color-mix(in srgb, var(--fg) 8%, var(--bg-elev));
   --glass-backdrop: rgba(0, 0, 0, 0.14);
   --card: var(--glass-solid);
+}
+:root,
+[data-theme="light"] {
   /* «Shafaq» — kunduzgi fon. */
   --halftone-bg: #f7f6ff;
   --halftone-colors: #eeecff, #c7d0ff, #6d8cff, #9b5cff, #df67ad;
@@ -5264,13 +5270,17 @@ kbd {
 }
 /* Telefon: xiralash radiusi kichikroq (GPU yuki); varaq deyarli to‘liq rang. */
 @media (max-width: 640px), (pointer: coarse) {
-  :root {
+  :root,
+  [data-theme],
+  .dark {
     --glass-blur: saturate(160%) blur(14px);
     --glass-blur-strong: saturate(170%) blur(22px);
   }
 }
 @media (max-width: 640px) {
-  :root {
+  :root,
+  [data-theme],
+  .dark {
     --glass-sheet: var(--glass-solid);
   }
 }
@@ -5285,7 +5295,8 @@ kbd {
   --glass-blur-strong: none;
 }
 /* Zaif qurilma (glass.js `data-glass-lite` qo‘yadi) — xiralash yo‘q, yuzalar to‘liq, fon qotadi. */
-html[data-glass-lite] {
+html[data-glass-lite],
+html[data-glass-lite] :is([data-theme], .dark) {
   --glass-blur: none;
   --glass-blur-strong: none;
   --glass-card: var(--glass-solid);
@@ -5297,7 +5308,8 @@ html[data-glass-lite] {
 }
 @media (prefers-reduced-transparency: reduce) {
   :root,
-  [data-theme] {
+  [data-theme],
+  .dark {
     --glass-blur: none;
     --glass-blur-strong: none;
     --glass-card: var(--bg-elev);
