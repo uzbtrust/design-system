@@ -26,5 +26,6 @@ tizimda. Ikki yarim sinxron: aylantirish, sahifa (Sayt / Kabinet), mavzu, kabine
 python3 scripts/build.py && python3 scripts/demo.py
 ```
 
-`demo-build/` (gitga tushmaydi) — tayyor statik sayt. Vercel loyihasi `uzbtrust-design-system` shu buyruqni o‘zi
-bajaradi (`vercel.json`): repo ildizidan `vercel deploy --prod`.
+`demo-build/` (gitga tushmaydi) — tayyor statik sayt. Vercel loyihasi `uzbtrust-design-system` GitHub’ga ulangan:
+`main` ga har push — avtomatik production deploy (shu buyruqni `vercel.json` bo‘yicha o‘zi bajaradi). Boshqa shoxlar —
+preview.
