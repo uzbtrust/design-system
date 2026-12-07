@@ -270,6 +270,32 @@
   /* ---- Sinxron: aylantirish (bir xil sahifada — piksel, aks holda nisbat), sahifa, mavzu, bo‘lim, oynalar ---- */
   let source = null;
   let until = 0;
+  let innerSource = null;
+  let innerUntil = 0;
+  /** Ikkinchi tomondagi juft element: tegi va birinchi sinfi bir xil, tartib raqami bir xil (masalan, 1-galereya tasmasi). */
+  function twinOf(el, doc) {
+    const cls = el.classList[0];
+    const sel = el.id ? `#${CSS.escape(el.id)}` : cls ? `${el.localName}.${CSS.escape(cls)}` : null;
+    if (!sel) return null;
+    const index = [...el.ownerDocument.querySelectorAll(sel)].indexOf(el);
+    return doc.querySelectorAll(sel)[index] || null;
+  }
+  /** Ichki aylantirish (galereya tasmasi, varaq, jadval): bir xil o‘lchamda — piksel, aks holda nisbat. */
+  function follow(from, to) {
+    const fx = from.scrollWidth - from.clientWidth;
+    const tx = to.scrollWidth - to.clientWidth;
+    const fy = from.scrollHeight - from.clientHeight;
+    const ty = to.scrollHeight - to.clientHeight;
+    const left = Math.abs(fx - tx) < 4 ? from.scrollLeft : (from.scrollLeft / Math.max(1, fx)) * Math.max(0, tx);
+    const top = Math.abs(fy - ty) < 4 ? from.scrollTop : (from.scrollTop / Math.max(1, fy)) * Math.max(0, ty);
+    // Galereyadagi «snap» dasturiy surishni karta chetiga tortmasin: ergashish paytida o‘chiriladi.
+    if (to.style.scrollSnapType !== "none") {
+      to.style.scrollSnapType = "none";
+      clearTimeout(to.snapTimer);
+    }
+    to.scrollTo({ left, top, behavior: "instant" });
+    to.snapTimer = setTimeout(() => (to.style.scrollSnapType = ""), 400);
+  }
   function wire(f) {
     let win;
     let doc;
@@ -302,6 +328,21 @@
         o.scrollTo(0, Math.abs(max - omax) < 4 ? se.scrollTop : (se.scrollTop / Math.max(1, max)) * Math.max(0, omax));
       },
       { passive: true },
+    );
+    // Ichki aylanadigan elementlar: scroll ko‘tarilmaydi, shuning uchun hujjatda «capture» bilan tutiladi.
+    doc.addEventListener(
+      "scroll",
+      (e) => {
+        const el = e.target;
+        if (!el || el.nodeType !== 1 || el === doc.documentElement || el === doc.body) return;
+        const now = performance.now();
+        if (now < innerUntil && innerSource !== f) return;
+        innerSource = f;
+        innerUntil = now + 150;
+        const twin = twinOf(el, other(f).contentDocument);
+        if (twin) follow(el, twin);
+      },
+      { capture: true, passive: true },
     );
     new MutationObserver(() => {
       const t = doc.documentElement.dataset.theme;

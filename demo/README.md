@@ -4,7 +4,8 @@
 do‘kon platformasi, o‘ylab topilgan), o‘rtada suriladigan chiziq: chapda Straight, o‘ngda Glass (rasm tiniqlashtiruvchi
 saytlardagi «oldin / keyin» kabi). Ikki tizim bir joyda ustma-ust turadi, Straight chiziqdan o‘ngda qirqiladi —
 chiziqning ikki tomonida ham sayt ishlaydi (bosish, aylantirish, oynalar). Mazmun va xulq bir xil, farq faqat tizimda.
-Sinxron: aylantirish, sahifa (Sayt / Kabinet), mavzu, kabinet bo‘limi, oyna ochish va yopish. Chiziq sichqoncha,
+Sinxron: aylantirish (sahifa ham, ichki aylanadigan joylar ham — galereya karuseli, varaq), sahifa (Sayt / Kabinet),
+mavzu, kabinet bo‘limi, oyna ochish va yopish. Chiziq sichqoncha,
 barmoq yoki klaviatura (← →, Shift bilan katta qadam) bilan suriladi.
 
 - **Sayt** (`site.html`): Ribbon, GlobalNav, LocalNav, Tile, stat-list, ChapterNav, InfoCard, Gallery, Specs,
