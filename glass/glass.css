@@ -1,0 +1,1745 @@
+/* ==========================================================================
+   uzbtrust Glass — Straight ustidagi ikkinchi tizim (Fazo Task dizayni).
+   Fon — tirik halftone (nuqtali lentalar), ustida shisha yuzalar: kartalar, varaqlar, panellar fon lentalarini
+   xiralashtirib ko‘rsatadi. Harakat — jele (tanlov belgisi cho‘zilib sakraydi), jonli ikonkalar. Ilova qobig‘i —
+   chap panel, telefonda pastki panel, kompyuterda macOS oynalari va to‘liq ekranda Dock.
+
+   Ulash: dist/uzbtrust-glass.css (Straight + shu fayl) va dist/uzbtrust-glass.js (fon, jele, oynalar, Dock).
+   JS bo‘lmasa ham sahifa ishlaydi: shisha yuzalar va statik fon qoladi.
+   Qoidalar: glass/README.md. Manba shu fayl; dist/ ni scripts/build.py yig‘adi.
+   ========================================================================== */
+
+/* ---- 1 · Tokenlar ---------------------------------------------------------------------------------------
+   Straight’dagi --glass, --glass-solid, --glass-nav ustiga: har yuza o‘z o‘zgaruvchisidan oladi.
+   --glass-card      karta (xiralashgan, shaffofroq)        --glass-solid-card  karta hover
+   --glass-sheet     varaq va dialog                         --glass-inner       shisha ichidagi karta
+   --glass-bar       yuqori va pastki panel                  --glass-rail        chap panel
+   --glass-blur      backdrop-filter qiymati (zaifda none)   --glass-edge        1px chet chizig‘i
+   --halftone-*      fon palitrasi (glass.js o‘qiydi; JS bo‘lmasa statik gradient)
+   -------------------------------------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --glass-card: var(--glass);
+  --glass-solid-card: var(--glass-solid);
+  --glass-sheet: var(--glass-nav);
+  --glass-inner: color-mix(in srgb, var(--fg) 5%, transparent);
+  --glass-bar: var(--glass-nav);
+  --glass-rail: var(--glass-nav);
+  --glass-blur: saturate(180%) blur(20px);
+  --glass-blur-strong: saturate(180%) blur(30px);
+  --glass-edge: 0 0 0 1px var(--line-soft);
+  --glass-line: var(--line-soft);
+  --glass-sheet-card: color-mix(in srgb, var(--fg) 8%, var(--bg-elev));
+  --glass-backdrop: rgba(0, 0, 0, 0.14);
+  --card: var(--glass-solid);
+  /* «Shafaq» — kunduzgi fon. */
+  --halftone-bg: #f7f6ff;
+  --halftone-colors: #eeecff, #c7d0ff, #6d8cff, #9b5cff, #df67ad;
+  --halftone-glow: 0.2;
+  --halftone-min: 0.18;
+}
+[data-theme="dark"],
+.dark {
+  --glass-sheet-card: var(--sheet-card);
+  --glass-backdrop: rgba(0, 0, 0, 0.36);
+  /* «Tun» — kechki fon. */
+  --halftone-bg: #030507;
+  --halftone-colors: #0c1118, #1d2c40, #3d5b80, #8fb0d6;
+  --halftone-glow: 0.55;
+  --halftone-min: 0.24;
+}
+/* Telefon: xiralash radiusi kichikroq (GPU yuki); varaq deyarli to‘liq rang. */
+@media (max-width: 640px), (pointer: coarse) {
+  :root {
+    --glass-blur: saturate(160%) blur(14px);
+    --glass-blur-strong: saturate(170%) blur(22px);
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --glass-sheet: var(--glass-solid);
+  }
+}
+/* Chop etish: shisha yo‘q, Straight yuzalari. */
+[data-theme="print"] {
+  --glass-card: var(--card);
+  --glass-solid-card: var(--card);
+  --glass-sheet: var(--bg-elev);
+  --glass-bar: var(--bg);
+  --glass-rail: var(--bg);
+  --glass-blur: none;
+  --glass-blur-strong: none;
+}
+/* Zaif qurilma (glass.js `data-glass-lite` qo‘yadi) — xiralash yo‘q, yuzalar to‘liq, fon qotadi. */
+html[data-glass-lite] {
+  --glass-blur: none;
+  --glass-blur-strong: none;
+  --glass-card: var(--glass-solid);
+  --glass-sheet: var(--bg-elev);
+  --glass-bar: var(--glass-solid);
+  --glass-rail: var(--glass-solid);
+  --glass-sheet-card: var(--sheet-card);
+  --glass-backdrop: var(--backdrop);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme] {
+    --glass-blur: none;
+    --glass-blur-strong: none;
+    --glass-card: var(--bg-elev);
+    --glass-solid-card: var(--bg-elev);
+    --glass-sheet: var(--bg-elev);
+    --glass-bar: var(--glass-solid);
+    --glass-rail: var(--bg);
+    --glass-sheet-card: var(--sheet-card);
+    --glass-backdrop: var(--backdrop);
+  }
+}
+
+/* ---- 2 · Fon --------------------------------------------------------------------------------------------
+   glass.js sahifa orqasiga halftone canvas qo‘yadi (`.glass-bg`) va <html> ga `data-glass-bg` beradi. Ustidan
+   yengil parda: matn o‘qilsin, tepasi biroz quyuqroq. JS yo‘q yoki o‘chiq (`data-glass-bg="off"`) — statik gradient. */
+html {
+  background: var(--halftone-bg);
+}
+body {
+  background:
+    radial-gradient(120% 70% at 85% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, #9b5cff 7%, transparent), transparent 65%),
+    var(--halftone-bg);
+  background-attachment: fixed;
+}
+html[data-glass-bg] body {
+  background: transparent;
+}
+.glass-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--halftone-bg);
+  pointer-events: none;
+}
+.glass-bg canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.glass-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 62%, transparent),
+    color-mix(in srgb, var(--bg) 42%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 30%, transparent)
+  );
+}
+
+/* ---- 3 · Shisha yuzalar ---------------------------------------------------------------------------------
+   Fon ustidagi kartalar shaffof shisha: orqasidagi lentalar xiralashib ko‘rinadi. Yangi karta uchun `.glass`
+   sinfi yetarli. Dialog ichida shisha emas — `--sheet-card` (to‘liq rang). Shisha ichida shisha yo‘q. */
+.topbar {
+  background: var(--glass-bar);
+  box-shadow: 0 1px 0 var(--glass-line);
+}
+:is(.glass, .card-tile, .info-card, .gallery-card, .link-card, .inset-list, .empty, .stats-table, .chart, .drop):not(
+    :is(.sheet, .modal-frame) *
+  ) {
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge);
+}
+:is(.glass, .card-tile, .info-card, .inset-list, .stats-table) :is(.glass, .chart, .inset-list, .empty, .inset-empty) {
+  background: var(--glass-inner);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .card-tile:hover {
+    background: var(--glass-solid-card);
+  }
+}
+.empty-icon {
+  background: var(--glass-inner);
+  box-shadow: var(--glass-edge);
+}
+/* Varaq va dialog: chap panel bilan bir xil material; ichki kartalar to‘liq rang. Orqa parda yengilroq. */
+:is(.sheet, .modal-frame) {
+  --sheet-card: var(--glass-sheet-card);
+  background: var(--glass-sheet);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--shadow-lg);
+}
+.sheet::backdrop {
+  background: var(--glass-backdrop);
+}
+.sheet-foot {
+  border-top-color: var(--glass-line);
+}
+:is(.menu, .toast) {
+  box-shadow: var(--glass-edge), var(--shadow-md);
+}
+html[data-glass-lite] :is(.topbar, .tabbar, .menu, .toast) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Segmented: tanlov belgisi ochiq ko‘k shisha (jele bilan siljiydi — glass.js). */
+.segmented .segmented-ind,
+.segmented:not(.is-measured) button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 13%, var(--glass-solid, var(--seg-thumb)));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 4px 12px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.segmented button[aria-pressed="true"] {
+  color: var(--accent-ink);
+}
+:is([data-theme="dark"], .dark) .segmented .segmented-ind,
+:is([data-theme="dark"], .dark) .segmented:not(.is-measured) button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 4px 14px -6px rgba(0, 0, 0, 0.6);
+}
+.segmented .segmented-ind {
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+html[data-glass-lite] .segmented .segmented-ind {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Telefonda belgini gorizontal sudrash sahifani aylantirib yubormasin. */
+.segmented {
+  touch-action: pan-y;
+}
+
+/* ---- 4 · Ilova qobig‘i (AppShell): yuqori panel, chap panel (Rail), telefonda pastki panel (TabBar) -------
+   Tanlangan bo‘lim belgisi bitta element (`.rail-mark` / `.tabbar-mark`, glass.js yaratadi) — bo‘limdan bo‘limga
+   jeledek siljiydi. Belgi tekis rang (`accent-soft`), yaltiroq chet va ichki soyasiz. */
+.app-shell {
+  --rail-w: 232px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.app-shell > .topbar .topbar-inner {
+  max-width: none;
+  padding-inline: 16px 20px;
+}
+.shell-frame {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: clip;
+}
+.rail {
+  position: sticky;
+  top: var(--nav-h);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  align-self: flex-start;
+  width: var(--rail-w);
+  height: calc(100dvh - var(--nav-h));
+  padding: 16px 12px 24px;
+  border-right: 1px solid var(--glass-line);
+  background: var(--glass-rail);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rail-action .btn {
+  width: 100%;
+  min-height: 38px;
+}
+.rail-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rail-group {
+  margin: 14px 10px 4px;
+  color: var(--fg-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-caption);
+}
+.rail-sep {
+  height: 1px;
+  margin: 10px;
+  border: 0;
+  background: var(--line-soft);
+}
+.rail-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 8px 0 10px;
+  border-radius: 10px;
+  color: var(--fg-2);
+  font-size: 15px;
+  letter-spacing: var(--track-small);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+.rail-item svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--fg-3);
+}
+.rail-item[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.rail-item[aria-current="page"] svg {
+  color: var(--accent-ink);
+}
+.rail.has-mark .rail-item[aria-current="page"],
+.tabbar.has-mark .tabbar-item[aria-current="page"] {
+  background: transparent;
+}
+@media (hover: hover) {
+  .rail-item:not([aria-current="page"]):hover {
+    background: var(--fill);
+    color: var(--fg);
+  }
+}
+.rail-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rail-mark,
+.tabbar-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.tabbar-mark {
+  border-radius: 14px;
+}
+.count {
+  flex: none;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  color: var(--fg-3);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
+}
+.count.is-accent {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+.count.is-bad {
+  background: var(--bad);
+  color: #fff;
+}
+.shell-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.shell-content {
+  flex: 1;
+  padding-bottom: 64px;
+}
+.tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-nav);
+  display: none;
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 -1px 0 var(--glass-line);
+}
+.tabbar-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 2px 4px;
+  border-radius: 10px;
+  color: var(--fg-3);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.tabbar-item[aria-current="page"] {
+  color: var(--accent-ink);
+}
+.tabbar-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 24px;
+}
+.tabbar-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.tabbar-icon .count {
+  position: absolute;
+  top: -3px;
+  left: calc(50% + 6px);
+  min-width: 16px;
+  padding: 0 4px;
+  background: var(--fg-3);
+  color: var(--bg);
+  font-size: 10px;
+  line-height: 16px;
+}
+.tabbar-icon .count.is-accent {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+.tabbar-icon .count.is-bad {
+  background: var(--bad);
+  color: #fff;
+}
+.tabbar-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Yuqori paneldagi segment (masalan, lavozim almashtirgichi) — ixcham, chap panel belgisi bilan bir tilda. */
+.app-shell .top-actions .segmented {
+  flex: 0 1 auto;
+  min-width: 0;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+.app-shell .top-actions .segmented button {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 12px;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.app-shell .top-actions .segmented button[aria-pressed="true"] {
+  color: var(--accent-ink);
+}
+/* Asosiy amal telefonda yuqori panelda (chap panel yo‘q): dumaloq tugma. Kompyuterda — chap panelda. */
+.shell-action {
+  display: none;
+}
+@media (max-width: 899px) {
+  .rail {
+    display: none;
+  }
+  .tabbar {
+    display: flex;
+  }
+  .app-shell .shell-content {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .shell-action {
+    display: inline-flex;
+    width: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+/* Telefon: segment logotip o‘rnida (chapda), qo‘ng‘iroqcha, mavzu va hisob o‘ngda sig‘adi. */
+@media (max-width: 640px) {
+  .app-shell .topbar:has(.top-actions .segmented) .wordmark {
+    display: none;
+  }
+  .app-shell .topbar:has(.top-actions .segmented) .topbar-inner {
+    padding-inline: 8px 10px;
+  }
+  .app-shell .top-actions:has(.segmented) {
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+  }
+  .app-shell .top-actions .segmented {
+    order: -1;
+    margin-right: auto;
+  }
+  .app-shell .top-actions .segmented button {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 370px) {
+  .app-shell .top-actions .segmented button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+/* Ish ko‘rinishi (AppShell ichida): tinch va zich — kichikroq sarlavha, ixcham guruhlar va qatorlar. Saytdagi katta
+   sarlavhalar (`page-title` 48px+) ilova ekranida joyni yeb qo‘yadi. */
+.shell-main .page-head {
+  gap: 14px 32px;
+  padding-top: clamp(24px, 4vw, 40px);
+}
+.shell-main .page-title {
+  margin-top: 6px;
+  font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+  letter-spacing: var(--track-title);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.shell-main .page-title:first-child {
+  margin-top: 0;
+}
+.shell-main .page-title .dim {
+  margin-top: 6px;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: var(--track-body);
+  line-height: 1.4;
+}
+.shell-main .page-lead {
+  margin-top: 8px;
+  font-size: 15px;
+  letter-spacing: var(--track-small);
+}
+.shell-main .facts {
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.shell-main .fact-num {
+  font-size: 1.75rem;
+}
+.shell-content > :is(.segmented, .toolbar) {
+  margin: 20px 0 16px;
+}
+.shell-main .group + .group {
+  margin-top: 28px;
+}
+.shell-main .group-head {
+  margin: 0 0 8px 2px;
+  font-size: 15px;
+  letter-spacing: var(--track-small);
+}
+.shell-main .inset-list {
+  border-radius: var(--r-md);
+}
+.shell-main .list-row {
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 14px 0 16px;
+}
+.shell-main .list-row + .list-row::before {
+  left: 54px;
+}
+.shell-main .row-open {
+  gap: 14px;
+  padding: 10px 0;
+}
+.shell-main .row-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+.shell-main .row-desc {
+  font-size: 13px;
+}
+.shell-main .empty {
+  gap: 8px;
+  margin-top: 24px;
+  padding: 48px 24px;
+  border-radius: var(--r-lg);
+}
+.shell-main .empty-icon {
+  width: 52px;
+  height: 52px;
+  box-shadow: none;
+}
+.shell-main .empty h2 {
+  font-size: 1.25rem;
+}
+.shell-main .empty p {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+/* ---- 5 · Suyuq harakat (glass.js) ------------------------------------------------------------------------
+   Belgilarni (segmented, rail, tabbar) WAAPI jele animatsiyasi boshqaradi: CSS o‘tishi xalaqit bermasin. */
+:is(.segmented-ind, [data-liquid]) {
+  transition: none !important;
+}
+
+/* ---- 7 · Xabar nuri -------------------------------------------------------------------------------------
+   Toast chiqqanda chetlarida rang bir aylanib so‘nadi (glass.js → glow). To‘lqin yo‘q: xabar sokin. */
+.glass-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass-glow-edges {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  filter: blur(12px);
+  opacity: 0;
+}
+.glass-glow-edges::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 14px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--glow-a, 0deg), #ff3d81, #ff8f3d, #ffd56b, #38ffc9, #38d6ff, #5b6cff, #c44dff, #ff3d81);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ---- 6 · Jonli ikonkalar -------------------------------------------------------------------------------
+   Lucide ikonkasi tugma ustiga kelganda (va bosilganda — glass.js `icon-play`) o‘ziga xos harakat qiladi.
+   Ikonka `class="lucide lucide-<nom>"` yoki `data-icon="<nom>"` bilan taniladi; nomi bo‘lmasa — oddiy «pop». */
+svg:is(.lucide, [data-icon]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  overflow: visible;
+}
+:is(button, a, label, [role="button"], [role="menuitem"], [role="tab"]):hover svg:is(.lucide, [data-icon]):not([class*="loader"]),
+svg:is(.lucide, [data-icon]).icon-play {
+  animation: var(--icon-anim, icon-pop) var(--icon-time, 0.7s) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+:is(svg.lucide-bell, svg[data-icon="bell"]) {
+  --icon-anim: icon-ring;
+  --icon-time: 0.9s;
+  transform-origin: 50% 8%;
+}
+:is(:is(svg.lucide-plus, svg[data-icon="plus"]), :is(svg.lucide-x, svg[data-icon="x"])) {
+  --icon-anim: icon-turn;
+}
+:is(svg.lucide-minus, svg[data-icon="minus"]) {
+  --icon-anim: icon-squash;
+}
+:is(svg[class*="check"], svg[data-icon*="check"]) {
+  --icon-anim: icon-pop;
+}
+:is(button, a, label, [role="button"], [role="menuitem"]):hover :is(svg[class*="check"], svg[data-icon*="check"]) :is(path, polyline),
+:is(svg[class*="check"], svg[data-icon*="check"]).icon-play :is(path, polyline) {
+  stroke-dasharray: 26;
+  animation: icon-draw 0.6s ease-out both;
+}
+:is(svg.lucide-sun, svg[data-icon="sun"]) {
+  --icon-anim: icon-sun;
+  --icon-time: 0.9s;
+}
+:is(svg.lucide-moon, svg[data-icon="moon"]) {
+  --icon-anim: icon-moon;
+}
+:is(svg[class*="trash"], svg[data-icon*="trash"]) {
+  --icon-anim: icon-shake;
+}
+:is(button, a, [role="button"], [role="menuitem"]):hover :is(svg[class*="trash"], svg[data-icon*="trash"]) > path:first-of-type,
+:is(svg[class*="trash"], svg[data-icon*="trash"]).icon-play > path:first-of-type {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: icon-lid 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+:is(svg.lucide-star, svg[data-icon="star"]) {
+  --icon-anim: icon-star;
+}
+:is(svg.lucide-send, svg[data-icon="send"]) {
+  --icon-anim: icon-send;
+  --icon-time: 0.8s;
+}
+:is(:is(svg.lucide-log-out, svg[data-icon="log-out"]), :is(svg.lucide-arrow-right, svg[data-icon="arrow-right"]), :is(svg.lucide-chevron-right, svg[data-icon="chevron-right"])) {
+  --icon-anim: icon-nudge-right;
+}
+:is(:is(svg.lucide-arrow-left, svg[data-icon="arrow-left"]), :is(svg.lucide-chevron-left, svg[data-icon="chevron-left"]), :is(svg.lucide-corner-up-left, svg[data-icon="corner-up-left"])) {
+  --icon-anim: icon-nudge-left;
+}
+:is(:is(svg.lucide-arrow-down, svg[data-icon="arrow-down"]), :is(svg.lucide-chevron-down, svg[data-icon="chevron-down"])) {
+  --icon-anim: icon-nudge-down;
+}
+:is(svg[class*="calendar"], svg[data-icon*="calendar"]) {
+  --icon-anim: icon-flip;
+}
+:is(svg.lucide-users, svg[data-icon="users"]),
+:is(svg.lucide-user-round, svg[data-icon="user-round"]) {
+  --icon-anim: icon-hop;
+}
+:is(svg[class*="chart"], svg[data-icon*="chart"]) {
+  --icon-anim: icon-still;
+}
+:is(button, a, [role="button"], [role="tab"]):hover :is(svg[class*="chart"], svg[data-icon*="chart"]) > path:not(:first-child),
+:is(svg[class*="chart"], svg[data-icon*="chart"]).icon-play > path:not(:first-child) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: icon-grow 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+:is(svg[class*="chart"], svg[data-icon*="chart"]) > path:nth-child(3) {
+  animation-delay: 0.08s !important;
+}
+:is(svg[class*="chart"], svg[data-icon*="chart"]) > path:nth-child(4) {
+  animation-delay: 0.16s !important;
+}
+:is(svg.lucide-search, svg[data-icon="search"]) {
+  --icon-anim: icon-search;
+}
+:is(svg.lucide-pencil, svg[data-icon="pencil"]) {
+  --icon-anim: icon-scribble;
+}
+:is(:is(svg.lucide-eye, svg[data-icon="eye"]), :is(svg.lucide-eye-off, svg[data-icon="eye-off"])) {
+  --icon-anim: icon-blink;
+}
+:is(:is(svg.lucide-rotate-ccw, svg[data-icon="rotate-ccw"]), :is(svg.lucide-undo-2, svg[data-icon="undo-2"])) {
+  --icon-anim: icon-rewind;
+}
+:is(svg.lucide-clock, svg[data-icon="clock"]) {
+  --icon-anim: icon-spin;
+}
+:is(:is(svg.lucide-globe, svg[data-icon="globe"])) {
+  --icon-anim: icon-globe;
+}
+:is(svg.lucide-key-round, svg[data-icon="key-round"]) {
+  --icon-anim: icon-key;
+}
+:is(:is(svg.lucide-copy, svg[data-icon="copy"]), :is(svg.lucide-images, svg[data-icon="images"])) {
+  --icon-anim: icon-stack;
+}
+:is(svg.lucide-hand, svg[data-icon="hand"]) {
+  --icon-anim: icon-wave;
+  transform-origin: 50% 90%;
+}
+:is(svg.lucide-inbox, svg[data-icon="inbox"]) {
+  --icon-anim: icon-drop;
+}
+:is(svg.lucide-palette, svg[data-icon="palette"]) {
+  --icon-anim: icon-wobble;
+}
+/* v2 menyusidagi ikonkalar */
+:is(:is(svg.lucide-house, svg[data-icon="house"]), :is(svg.lucide-building-2, svg[data-icon="building-2"])) {
+  --icon-anim: icon-hop;
+}
+:is(svg.lucide-repeat, svg[data-icon="repeat"]) {
+  --icon-anim: icon-repeat;
+  --icon-time: 0.8s;
+}
+:is(svg.lucide-megaphone, svg[data-icon="megaphone"]) {
+  --icon-anim: icon-shake;
+  transform-origin: 20% 60%;
+}
+@keyframes icon-repeat {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes icon-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes icon-ring {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(18deg);
+  }
+  30% {
+    transform: rotate(-15deg);
+  }
+  45% {
+    transform: rotate(11deg);
+  }
+  60% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes icon-turn {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(100deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(90deg) scale(1);
+  }
+}
+@keyframes icon-squash {
+  40% {
+    transform: scaleX(1.35) scaleY(0.7);
+  }
+}
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes icon-sun {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(60deg) scale(1.18);
+  }
+  100% {
+    transform: rotate(90deg) scale(1);
+  }
+}
+@keyframes icon-moon {
+  0% {
+    transform: rotate(0);
+  }
+  40% {
+    transform: rotate(-24deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes icon-shake {
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(7deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes icon-lid {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-2.5px) rotate(-16deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes icon-star {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  40% {
+    transform: scale(1.35) rotate(40deg);
+  }
+  100% {
+    transform: scale(1) rotate(72deg);
+  }
+}
+@keyframes icon-send {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  40% {
+    transform: translate(9px, -9px) scale(0.7);
+    opacity: 0;
+  }
+  41% {
+    transform: translate(-9px, 9px) scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes icon-nudge-right {
+  40% {
+    transform: translateX(4px);
+  }
+}
+@keyframes icon-nudge-left {
+  40% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes icon-nudge-down {
+  40% {
+    transform: translateY(3px);
+  }
+}
+@keyframes icon-flip {
+  0% {
+    transform: perspective(60px) rotateX(0);
+  }
+  50% {
+    transform: perspective(60px) rotateX(-70deg);
+  }
+  100% {
+    transform: perspective(60px) rotateX(0);
+  }
+}
+@keyframes icon-hop {
+  25% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes icon-grow {
+  0% {
+    transform: scaleY(0.2);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes icon-search {
+  40% {
+    transform: scale(1.2) rotate(-12deg);
+  }
+}
+@keyframes icon-scribble {
+  20% {
+    transform: translate(-1.5px, 1px) rotate(-8deg);
+  }
+  40% {
+    transform: translate(1.5px, -1px) rotate(6deg);
+  }
+  60% {
+    transform: translate(-1px, 1px) rotate(-4deg);
+  }
+}
+@keyframes icon-blink {
+  30% {
+    transform: scaleY(0.1);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+}
+@keyframes icon-rewind {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes icon-spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes icon-globe {
+  from {
+    transform: perspective(80px) rotateY(0);
+  }
+  to {
+    transform: perspective(80px) rotateY(360deg);
+  }
+}
+@keyframes icon-key {
+  40% {
+    transform: rotate(-35deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes icon-stack {
+  40% {
+    transform: translate(2px, -2px) scale(1.08);
+  }
+}
+@keyframes icon-wave {
+  20% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(12deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes icon-drop {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0.4;
+  }
+  60% {
+    transform: translateY(1px);
+    opacity: 1;
+  }
+}
+@keyframes icon-wobble {
+  30% {
+    transform: rotate(-14deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  svg:is(.lucide, [data-icon]),
+  svg:is(.lucide, [data-icon]) * {
+    animation: none !important;
+  }
+}
+
+
+/* ---- 8 · Oyna (Window): macOS tugmalari, kattalashtirish, yig‘ish --------------------------------------
+   Varaq (`dialog.sheet.sheet-win`) chap yuqorisida qizil — yopish, sariq — yig‘ish, yashil — kattalashtirish.
+   Faqat kompyuterda (sichqonchali, 641px dan keng): telefonda yashirin, X tugmasi qoladi. Xulqi — glass.js.
+   O‘lcham macOS nisbatida (12 pt tugma, 8 pt oraliq — 3:2), lekin bizning sarlavhalar macOS’nikidan ancha baland:
+   12 px ularda mayda ko‘rinardi. Shuning uchun 14 px va 9 px. */
+.win-dots {
+  display: none;
+  --win-dot-size: 14px;
+  --win-dot-gap: 9px;
+}
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+  .win-dots {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--win-dot-gap);
+  }
+  /* Dialog burchagi (globals.css: top/left 22px) 28 px radiusli: kattalashgan nuqtalar markazi o‘sha aylananing
+     markazida qolsin (konsentrik), shuning uchun o‘sgan yarim o‘lchamcha yuqori-chapga suriladi. */
+  .sheet-win > .win-dots {
+    margin: calc(6px - var(--win-dot-size) / 2) 0 0 calc(6px - var(--win-dot-size) / 2);
+  }
+}
+.win-dot {
+  position: relative;
+  display: grid;
+  width: var(--win-dot-size);
+  height: var(--win-dot-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--win-dot, #8e8e93);
+  /* Chekka — o‘z rangining to‘qroq tusi (macOS dagidek): oq fonda ham, qorong‘ida ham tugma aniq ajraladi. */
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--win-dot, #8e8e93) 72%, #000);
+  color: rgba(0, 0, 0, 0.6);
+  cursor: default;
+  place-items: center;
+}
+/* Bosish maydoni kattaroq: yuqori-pastga 6 px, yonga oraliqning yarmigacha — qo‘shni tugmalarniki ustma-ust tushmaydi. */
+.win-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px calc(var(--win-dot-gap) / -2);
+}
+.win-dot.is-close {
+  --win-dot: #ff5f57;
+}
+.win-dot.is-min {
+  --win-dot: #febc2e;
+}
+.win-dot.is-zoom {
+  --win-dot: #28c840;
+}
+.win-dot:disabled {
+  --win-dot: color-mix(in srgb, var(--fg) 22%, transparent);
+  box-shadow: none;
+}
+/* Belgi tugma bilan birga kattalashadi (viewBox 12): chiziq qalinligi ham nisbatda qoladi. */
+.win-dot svg {
+  width: var(--win-dot-size);
+  height: var(--win-dot-size);
+  opacity: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  transition: opacity 0.12s;
+}
+.win-dot svg .is-fill {
+  fill: currentColor;
+  stroke: none;
+}
+/* Oyna ochilganda fokus qizil tugmaga tushishi mumkin: belgilar faqat klaviatura fokusida chiqadi, oddiy fokusda emas. */
+.win-dots:hover .win-dot:not(:disabled) svg,
+.win-dots:has(.win-dot:focus-visible) .win-dot:not(:disabled) svg {
+  opacity: 1;
+}
+.win-dot:not(:disabled):active {
+  filter: brightness(0.82);
+}
+.win-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Yashil tugma belgisi: oddiy holatda — kattalashtirish, kattalashganda — qaytarish. */
+.win-dot .when-zoomed,
+dialog.is-zoomed .win-dot .when-normal {
+  display: none;
+}
+dialog.is-zoomed .win-dot .when-zoomed {
+  display: inline;
+}
+/* Oyna o‘zi fokus olganda (glass.js) chegara chizilmaydi. */
+dialog.sheet-win:focus {
+  outline: none;
+}
+
+/* Yig‘ish va qaytarish uchishi (glass.js). Oyna shisha xiralashisiz uchadi: Safari `transform` va
+   shaffoflik animatsiyasi paytida xiralash maydonini oynaning asl o‘lchamida chizadi — orqada bir lahzalik «arvoh»
+   to‘rtburchak (qaytishdagi glitch). Qo‘nganda shisha qaytadi, rang silliq o‘tadi.
+   Qaytarilgan oynada (`data-restored`, keyingi yig‘ishgacha) CSS ochilish animatsiyasi o‘chiq: uchish bilan ustma-ust
+   tushib, oxirida oynani sakratardi; orqa pardani uchish o‘zi ochadi. Yopilish animatsiyasi ishlayveradi. */
+html dialog.sheet[data-flying] {
+  background: var(--bg-elev);
+}
+dialog.sheet[data-flying],
+dialog.sheet[data-flying] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html dialog.sheet-win {
+  transition: background-color 0.25s ease-out;
+}
+dialog.sheet[data-restored]:not(.is-closing),
+dialog.sheet[data-restored]:not(.is-closing)::backdrop {
+  animation: none !important;
+}
+
+/* ---- Kompyuterda dialog — macOS oynasi (glass.js) ----
+   Chap yuqori burchakda qizil (yopish), sariq (yig‘ish), yashil (kattalashtirish); nuqtalar 28px burchak bilan
+   konsentrik. X tugmasi yashirinadi, qo‘shimcha tugmalar (actions) o‘ng yuqorida — nuqtalar bilan bir qatorda;
+   sarlavha ular ostidan boshlanadi. Media so‘rov nuqtalarniki bilan bir xil: telefon va
+   planshetda (sichqonchasiz) nuqtalar yo‘q, X va bo‘shliqlar avvalgidek. */
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+  .sheet-win {
+    --win-gap: 16px;
+    --win-measure: 880px;
+  }
+  .sheet-win.sheet-xl {
+    --win-measure: 1240px;
+  }
+  .sheet-win > .win-dots {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    z-index: 3;
+  }
+  .sheet-win > .sheet-head {
+    padding-top: 48px;
+  }
+  .sheet-win > .sheet-head .sheet-close {
+    display: none;
+  }
+  .sheet-win > .sheet-head:not(.is-bare) .sheet-head-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+  }
+  /* Sarlavhasiz varaq: tugmalar o‘sha burchakda, tarkib nuqtalar ostidan. */
+  .sheet-win > .sheet-head.is-bare {
+    padding: 12px 12px 0;
+  }
+  .sheet-win > .sheet-head.is-bare + .sheet-body {
+    padding-top: 52px;
+  }
+  /* Yashil tugma: oyna sahifani to‘ldiradi, chetda kichik bo‘shliq. Silliq o‘tish glass.js da (Web Animations). */
+  .sheet-win.is-zoomed {
+    width: calc(100% - 2 * var(--win-gap));
+    height: calc(100% - 2 * var(--win-gap));
+    max-height: none;
+  }
+  /* Keng oynada matn va maydonlar o‘qiladigan kenglikda, o‘rtada; ajratuvchi chiziqlar va aylantirish oyna bo‘ylab. */
+  .sheet-win.is-zoomed > :is(.sheet-head:not(.is-bare), .sheet-body, .sheet-foot) {
+    padding-inline: max(28px, calc((100% - var(--win-measure)) / 2));
+  }
+}
+
+/* ---- Yig‘ilgan oynalar tokchasi (glass.js): chap pastda, macOS dagi Dock kabi ---- */
+.win-shelf {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 24px;
+  /* Sahifa, yuqori va pastki panel ustida; chat tugmasi va oynasi (70+) hamda dialoglar ostida. */
+  z-index: calc(var(--z-nav) + 5);
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 8px;
+  /* O‘ng pastdagi chat tugmasiga yetmaydi. */
+  max-width: calc(100vw - 132px);
+  pointer-events: none;
+}
+.win-shelf:empty {
+  visibility: hidden;
+}
+.win-chip {
+  display: flex;
+  align-items: center;
+  max-width: 260px;
+  height: 40px;
+  padding-right: 6px;
+  border-radius: var(--r-pill);
+  background: var(--glass-solid);
+  -webkit-backdrop-filter: var(--glass-blur, saturate(180%) blur(20px));
+  backdrop-filter: var(--glass-blur, saturate(180%) blur(20px));
+  box-shadow:
+    0 0 0 1px var(--line-soft),
+    var(--shadow-md);
+  color: var(--fg);
+  pointer-events: auto;
+  animation: win-chip-in 0.36s var(--ease-out) both;
+}
+.win-chip-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 14px;
+  border-radius: var(--r-pill) 0 0 var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
+.win-chip-open svg {
+  color: var(--fg-3);
+  transition: color var(--t-fast) var(--ease);
+}
+.win-chip-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.win-chip-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--fg-3);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+@media (hover: hover) {
+  .win-chip-open:hover svg {
+    color: var(--accent-ink);
+  }
+  .win-chip-close:hover {
+    background: var(--fill);
+    color: var(--fg);
+  }
+}
+/* Yorliqning o‘z ramkasi (brauzer chizadigan to‘rtburchak emas): faqat klaviatura fokusida, butun yorliq atrofida. */
+.win-chip-open:focus,
+.win-chip-close:focus {
+  outline: none;
+}
+.win-chip:has(:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    var(--shadow-md);
+}
+@keyframes win-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+@media (max-width: 899px) {
+  body:has(.tabbar) .win-shelf {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 640px) {
+  .win-shelf {
+    left: 16px;
+    max-width: calc(100vw - 108px);
+  }
+  body:not(:has(.tabbar)) .win-shelf {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+
+/* ---- 9 · Dock -------------------------------------------------------------------------------------------
+   macOS Dock’iga o‘xshash panel: pastda markazda, ikonkalar bir xil tekis kvadrat (to‘liq rang), tanlangani —
+   ko‘k tus; sichqoncha ustida ikonka kattalashadi, yonidagilar suriladi (glass.js), ustida nomi chiqadi.
+   Mustaqil `.dock` doim ko‘rinadi. AppShell ichida esa faqat brauzer butun ekranni egallaganda
+   (`html[data-dock]`, glass.js): oddiy oynada tizim dock’i yoki Windows vazifalar paneli ko‘rinib turadi —
+   ikkita dock g‘alati, shunda chap panel qoladi. */
+.app-shell :is(.dock, .dock-mark) {
+  display: none;
+}
+html[data-dock] .app-shell .dock {
+  display: block;
+}
+html[data-dock] .app-shell .dock-mark {
+  display: flex;
+}
+html[data-dock] .app-shell {
+  --nav-h: 0px;
+}
+html[data-dock] .app-shell :is(.topbar, .rail, .shell-foot) {
+  display: none;
+}
+html[data-dock] .app-shell .shell-main {
+  padding-top: 36px;
+}
+html[data-dock] .app-shell .shell-content {
+  padding-bottom: 128px;
+}
+/* Mustaqil dock: oxirgi qator uning ostida qolmasin. */
+body:has(.dock:not(.app-shell .dock)) {
+  padding-bottom: 104px;
+}
+
+.dock {
+  --dock-tile: 48px;
+  /* Ikonka foni: to‘liq rang. Tanlangan va sichqoncha ustidagi holat ham to‘liq (shu rangga aralashtirilgan). */
+  --dock-tile-bg: var(--sheet-card);
+  --dock-tile-hover: color-mix(in srgb, var(--fg) 7%, var(--dock-tile-bg));
+  --dock-tile-on: color-mix(in srgb, var(--accent) 22%, var(--dock-tile-bg));
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  z-index: calc(var(--z-nav) + 6);
+  display: block;
+  padding: 8px;
+  border-radius: 22px;
+  transform: translateX(-50%);
+  animation: dock-rise 0.5s var(--ease-out) both;
+}
+/* Shisha — boshqa oynalar (varaqlar) bilan bir xil, alohida qatlamda: dock’ning o‘zida
+   `backdrop-filter` bo‘lsa, ichidagi menyular sahifani xiralashtira olmaydi — ostidagi matn ko‘rinib qoladi. */
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-sheet, var(--glass-solid));
+  -webkit-backdrop-filter: var(--glass-blur, saturate(180%) blur(20px));
+  backdrop-filter: var(--glass-blur, saturate(180%) blur(20px));
+  box-shadow:
+    var(--glass-edge, 0 0 0 1px var(--line-soft)),
+    var(--shadow-lg);
+}
+html[data-glass-lite] .dock::before {
+  background: var(--bg-elev);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@keyframes dock-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+}
+.dock-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: var(--dock-tile);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dock-sep {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: calc(var(--dock-tile) - 16px);
+  margin: 0 4px;
+  background: var(--line-soft);
+}
+.dock-sep.is-shelf:has(+ .dock-shelf:empty) {
+  display: none;
+}
+.dock-shelf {
+  display: contents;
+}
+
+/* ---- Ikonka va kattalashish ---------------------------------------------------------------------------- */
+.dock-item {
+  --s: 1;
+  position: relative;
+  flex: none;
+  width: calc(var(--dock-tile) * var(--s));
+  height: var(--dock-tile);
+  transition: width 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dock-tile,
+.dock-shelf .win-chip-open {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  width: var(--dock-tile);
+  height: var(--dock-tile);
+  margin-left: calc(var(--dock-tile) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: var(--dock-tile-bg);
+  color: var(--fg-2);
+  cursor: default;
+  place-items: center;
+  transform: scale(var(--s));
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.dock.is-tracking :is(.dock-item, .dock-tile, .dock-tip),
+.dock.is-tracking .dock-shelf :is(.win-chip, .win-chip-open) {
+  transition-duration: 0.07s;
+}
+.dock-tile > svg,
+.dock-shelf .win-chip-open svg {
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+  color: inherit;
+  stroke-width: 1.8;
+}
+@media (hover: hover) {
+  .dock-item:hover .dock-tile:not([aria-current="page"]),
+  .dock-shelf .win-chip:hover .win-chip-open {
+    background: var(--dock-tile-hover);
+    color: var(--fg);
+  }
+}
+/* Tanlangan bo‘lim — chap paneldagi tanlov rangi, to‘liq fon bilan. */
+.dock-tile[aria-current="page"] {
+  background: var(--dock-tile-on);
+  color: var(--accent-ink);
+}
+.dock-tile:active {
+  opacity: 0.7;
+}
+.dock-tile:focus-visible,
+.dock-shelf .win-chip-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hisob — profil rasmi yoki bosh harflar, boshqa ikonkalar kabi radiusli kvadrat. */
+.dock-tile.is-avatar {
+  overflow: hidden;
+  background: none;
+}
+.dock-tile.is-avatar .avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  font-size: 16px;
+}
+
+/* Menyuli ikonka (`.menu-wrap` ichida): o‘rami joyida, menyusi dock ustida. */
+.dock-item .menu-wrap {
+  position: static;
+}
+
+/* ---- Son: telefondagi pastki panel belgilari bilan bir xil -------------------------------------------- */
+.dock-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--fg-3);
+  box-shadow: 0 0 0 2px var(--bg);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+.dock-badge.is-accent {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+.dock-badge.is-bad {
+  background: var(--bad);
+  color: #fff;
+}
+
+/* ---- Nomi: ikonka ustida (kattalashganda ham), menyular bilan bir xil shisha --------------------------- */
+.dock-tip,
+.dock-shelf .win-chip-title {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--glass-solid);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  box-shadow:
+    0 0 0 1px var(--line-soft),
+    var(--shadow-md);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: var(--track-small);
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.dock-tip {
+  bottom: calc(var(--dock-tile) * var(--s) + 12px);
+  transform: translateX(-50%);
+  transition:
+    opacity 0.12s,
+    bottom 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dock-item:hover .dock-tip,
+.dock-item:has(:focus-visible) .dock-tip {
+  opacity: 1;
+}
+.dock-item:has(.menu) .dock-tip {
+  opacity: 0;
+}
+
+/* ---- Lavozim almashtirgichi: ikonkalar orasida ---------------------------------------------------------- */
+.dock-role {
+  display: flex;
+  flex: none;
+  align-self: center;
+}
+.dock-role .segmented {
+  max-width: none;
+  background: var(--dock-tile-bg);
+  box-shadow: none;
+}
+.dock-role .segmented button {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* ---- Menyular (hisob, bildirishnomalar): ikonka ustida, o‘ng chetiga tekislangan ----------------------- */
+.dock-menu {
+  top: auto;
+  right: -8px;
+  bottom: calc(100% + 22px);
+  left: auto;
+  transform-origin: bottom right;
+}
+
+/* ---- Yig‘ilgan oynalar (glass.js → .win-chip): dock’da ikonka, nomi — ustida, yopish — burchakda ---------- */
+.dock-shelf .win-chip {
+  --s: 1;
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--dock-tile) * var(--s));
+  max-width: none;
+  height: var(--dock-tile);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  animation: dock-pop 0.38s var(--ease-out) both;
+  transition: width 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dock-shelf .win-chip:has(:focus-visible) {
+  box-shadow: none;
+}
+@keyframes dock-pop {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+}
+/* Nom ikonka ichida (tugmaning bir qismi): kattalashishga teskari o‘lcham bilan — matn doim bir xil. */
+.dock-shelf .win-chip-title {
+  bottom: calc(100% + 12px / var(--s));
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%) scale(calc(1 / var(--s)));
+  transform-origin: 50% 100%;
+}
+.dock-shelf .win-chip:hover .win-chip-title,
+.dock-shelf .win-chip:has(:focus-visible) .win-chip-title {
+  opacity: 1;
+}
+/* Yopish — kattalashgan ikonkaning chap yuqori burchagida, sichqoncha ustida bo‘lganda. */
+.dock-shelf .win-chip-close {
+  position: absolute;
+  bottom: calc(var(--dock-tile) * var(--s) - 12px);
+  left: calc(50% - var(--dock-tile) * var(--s) / 2 - 7px);
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  background: var(--glass-solid);
+  box-shadow:
+    0 0 0 1px var(--line-soft),
+    var(--shadow-md);
+  color: var(--fg-2);
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    bottom 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    left 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dock-shelf .win-chip-close svg {
+  width: 12px;
+  height: 12px;
+}
+.dock-shelf .win-chip:hover .win-chip-close,
+.dock-shelf .win-chip-close:focus-visible {
+  opacity: 1;
+}
+
+/* ---- Belgi va imzo: chap pastda, dock bilan bir chiziqda ------------------------------------------------- */
+.dock-mark {
+  position: fixed;
+  bottom: 10px;
+  left: 28px;
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  height: 64px;
+  animation: dock-fade 0.5s var(--ease-out) both;
+}
+.dock-mark .wordmark {
+  min-height: 0;
+  font-size: 15px;
+}
+.dock-mark .wordmark-mark {
+  width: 20px;
+  height: 20px;
+}
+@keyframes dock-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tor kompyuter ekrani: ikonkalar kichikroq, belgidan faqat logotip qoladi (imzo doim ko‘rinadi). */
+@media (max-width: 1279px) {
+  .dock {
+    --dock-tile: 42px;
+  }
+  .dock-mark {
+    left: 20px;
+    height: 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .dock-mark .wordmark-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock-mark,
+  .dock-shelf .win-chip {
+    animation: none;
+  }
+  .dock-item,
+  .dock-tile,
+  .dock-tip,
+  .dock-shelf :is(.win-chip, .win-chip-open) {
+    transition: none;
+  }
+}

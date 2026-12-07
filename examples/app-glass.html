@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass — ilova namunasi</title>
+<meta name="description" content="uzbtrust Glass: halftone fon, shisha yuzalar, chap panel, macOS oynalari va Dock bitta ilovada.">
+<meta name="theme-color" content="#f7f6ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030507" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../assets/Logos/uzbtrust-logo.png">
+<link rel="icon" type="image/svg+xml" href="../assets/Logos/uzbtrust-logo.svg">
+<script>document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</script>
+<link rel="stylesheet" href="../dist/uzbtrust-glass.css">
+<!-- defer siz: Dock rejimi birinchi chizishdan oldin qo‘yiladi -->
+<script src="../dist/uzbtrust-glass.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#"><span class="uzbtrust-mark" aria-hidden="true"></span><span class="wordmark-text">Loyiha</span></a>
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary shell-action" data-open="new-task" aria-label="Yangi vazifa"><svg data-icon="plus" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        <div class="segmented" role="group" aria-label="Qaysi lavozim ishlari ko‘rinadi">
+          <button type="button" aria-pressed="true">Umumiy</button>
+          <button type="button" aria-pressed="false">Dizayner</button>
+          <button type="button" aria-pressed="false">Dasturchi</button>
+        </div>
+        <div class="menu-wrap" data-menu>
+          <button type="button" class="icon-button" aria-label="Bildirishnomalar: 2 ta yangi" aria-haspopup="dialog" aria-expanded="false"><svg data-icon="bell" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></button>
+          <div class="menu" role="dialog" aria-label="Bildirishnomalar" hidden>
+            <div class="menu-head"><span><strong>Bildirishnomalar</strong><small>2 ta yangi</small></span></div>
+            <button type="button" role="menuitem" class="menu-item">Sizni «Landing» vazifasida eslatishdi</button>
+            <button type="button" role="menuitem" class="menu-item">«Hisobot» tekshiruvga topshirildi</button>
+          </div>
+        </div>
+        <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="Mavzuni almashtirish"><svg class="theme-icon icon-moon" data-icon="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="theme-icon icon-sun" data-icon="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <div class="menu-wrap" data-menu>
+          <button type="button" class="account-button" aria-label="Hisob menyusi" aria-haspopup="menu" aria-expanded="false"><span class="avatar avatar-sm">FA</span></button>
+          <div class="menu" role="menu" hidden>
+            <div class="menu-head"><span class="avatar">FA</span><span><strong>Foydalanuvchi</strong><small>@foydalanuvchi · Dizayner</small></span></div>
+            <button type="button" role="menuitem" class="menu-item"><svg data-icon="key-round" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Hisob va parol</button>
+            <button type="button" role="menuitem" class="menu-item"><svg data-icon="log-out" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Chiqish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell-frame">
+    <nav class="rail" aria-label="Bo‘limlar">
+      <div class="rail-action"><button type="button" class="btn btn-primary btn-sm" data-open="new-task"><svg data-icon="plus" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Yangi vazifa</button></div>
+      <ul class="rail-nav">
+        <li><button type="button" class="rail-item" data-view="today" aria-current="page"><svg data-icon="house" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="rail-label">Bugun</span><span class="count is-bad">1<span class="sr-only"> ta</span></span></button></li>
+        <li><button type="button" class="rail-item" data-view="open"><svg data-icon="inbox" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="rail-label">Ochiq vazifalar</span><span class="count">3<span class="sr-only"> ta</span></span></button></li>
+        <li><button type="button" class="rail-item" data-view="calendar"><svg data-icon="calendar-days" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><span class="rail-label">Kalendar</span></button></li>
+        <li><p class="rail-group">Topshiriqlar</p><button type="button" class="rail-item" data-view="given"><svg data-icon="send" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span class="rail-label">Berganlarim</span><span class="count is-accent">2<span class="sr-only"> ta</span></span></button></li>
+        <li><button type="button" class="rail-item" data-view="repeat"><svg data-icon="repeat" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span class="rail-label">Takroriy</span></button></li>
+        <li><hr class="rail-sep"><button type="button" class="rail-item" data-view="stats"><svg data-icon="bar-chart-3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span class="rail-label">Statistika</span></button></li>
+      </ul>
+    </nav>
+
+    <main class="shell-main" id="main">
+      <div class="shell-content">
+        <header class="page-head">
+          <div class="page-head-text">
+            <p class="eyebrow"><span class="eyebrow-accent">7-dekabr</span> · Dushanba</p>
+            <h1 class="page-title"><span data-view-title>Bugun</span>.<span class="dim">3 ta ish, bittasi bugun tugaydi.</span></h1>
+            <p class="page-lead">Glass: orqada tirik halftone fon, ustida shisha yuzalar. Bo‘limni almashtiring — belgi jeledek siljiydi.</p>
+          </div>
+        </header>
+
+        <div class="segmented" role="group" aria-label="Saralash">
+          <button type="button" aria-pressed="true">Hammasi</button>
+          <button type="button" aria-pressed="false">Bugun <span class="seg-count">1</span></button>
+          <button type="button" aria-pressed="false">Kechikkan</button>
+        </div>
+
+        <section class="group">
+          <h2 class="group-head">Shu hafta <span class="group-count">3</span></h2>
+          <ul class="inset-list">
+          <li class="list-row is-in_progress">
+            <span class="row-glyph"><svg class="glyph glyph-in_progress" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span>
+            <button class="row-open" type="button">
+              <span class="row-main"><span class="row-title">Landing: aloqa formasi</span><span class="row-desc">Forma yuborilganda xabar botga borsin</span></span>
+              <span class="row-meta"><span class="due due-warn"><svg data-icon="calendar-days" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg> Bugun, 18:00</span></span>
+              <svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </li>
+          <li class="list-row is-todo">
+            <span class="row-glyph"><svg class="glyph glyph-todo" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span>
+            <button class="row-open" type="button">
+              <span class="row-main"><span class="row-title">Komponentlar kutubxonasi</span><span class="row-desc">Yangi tugmalar va maydonlar</span></span>
+              <span class="row-meta"><span class="due"><svg data-icon="calendar-days" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg> 9-dek</span></span>
+              <svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </li>
+          <li class="list-row is-in_review">
+            <span class="row-glyph"><svg class="glyph glyph-in_review" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span>
+            <button class="row-open" type="button">
+              <span class="row-main"><span class="row-title">Choraklik hisobot</span><span class="row-desc">Tekshiruvda — qabul qilinishini kutmoqda</span></span>
+              <span class="row-meta"><span class="tag">Tekshiruvda</span></span>
+              <svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </li>
+          </ul>
+        </section>
+
+        <section class="group">
+          <h2 class="group-head">Keyinroq <span class="group-count">2</span></h2>
+          <ul class="inset-list">
+          <li class="list-row is-todo">
+            <span class="row-glyph"><svg class="glyph glyph-todo" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span>
+            <button class="row-open" type="button">
+              <span class="row-main"><span class="row-title">Admin panel: eksport</span><span class="row-desc">Buyurtmalar ro‘yxatini CSV qilib yuklash</span></span>
+              <span class="row-meta"><span class="due"><svg data-icon="calendar-days" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg> 12-dek</span></span>
+              <svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </li>
+          <li class="list-row is-done">
+            <span class="row-glyph"><svg class="glyph glyph-done" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span>
+            <button class="row-open" type="button">
+              <span class="row-main"><span class="row-title">Brend qo‘llanmasi</span><span class="row-desc">Tasdiqlandi</span></span>
+              <span class="row-meta"><span class="due"><svg data-icon="calendar-days" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg> 5-dek</span></span>
+              <svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </li>
+          </ul>
+        </section>
+
+        <section class="group">
+          <h2 class="group-head">Natijalar</h2>
+          <div class="card-grid">
+            <div class="card-item"><a class="card-tile" href="#"><div class="card-top"><span class="card-num">94%</span></div><div class="card-body"><h3 class="card-title">O‘z vaqtida</h3><p class="card-lead">So‘nggi 30 kunda topshirilgan ishlar.</p></div></a></div>
+            <div class="card-item"><a class="card-tile" href="#"><div class="card-top"><span class="card-num">18</span></div><div class="card-body"><h3 class="card-title">Bajarildi</h3><p class="card-lead">Shu oyda yopilgan vazifalar.</p></div></a></div>
+            <div class="card-item"><a class="card-tile" href="#"><div class="card-top"><span class="card-num">4,6</span></div><div class="card-body"><h3 class="card-title">O‘rtacha baho</h3><p class="card-lead">Tekshiruvchilar bergan baholar.</p></div></a></div>
+          </div>
+        </section>
+      </div>
+      <footer class="shell-foot signature-row"><a class="signature" href="https://github.com/uzbtrust/design-system"><span class="uzbtrust-mark" aria-hidden="true"></span>Dizayn: <strong>uzbtrust</strong></a></footer>
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="Bo‘limlar">
+    <button type="button" class="tabbar-item" data-view="today" aria-current="page"><span class="tabbar-icon"><svg data-icon="house" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="count is-bad">1<span class="sr-only"> ta</span></span></span><span class="tabbar-label">Bugun</span></button>
+    <button type="button" class="tabbar-item" data-view="open"><span class="tabbar-icon"><svg data-icon="inbox" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="count">3<span class="sr-only"> ta</span></span></span><span class="tabbar-label">Ochiq</span></button>
+    <button type="button" class="tabbar-item" data-view="calendar"><span class="tabbar-icon"><svg data-icon="calendar-days" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></span><span class="tabbar-label">Kalendar</span></button>
+    <button type="button" class="tabbar-item" data-view="given"><span class="tabbar-icon"><svg data-icon="send" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span class="count is-accent">2<span class="sr-only"> ta</span></span></span><span class="tabbar-label">Berganlar</span></button>
+    <button type="button" class="tabbar-item" data-view="repeat"><span class="tabbar-icon"><svg data-icon="repeat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tabbar-label">Takroriy</span></button>
+  </nav>
+
+  <!-- To‘liq ekranda (html[data-dock]): chap pastda belgi va imzo, o‘rtada Dock -->
+  <div class="dock-mark"><a class="wordmark" href="#"><span class="uzbtrust-mark" aria-hidden="true"></span><span class="wordmark-text">Loyiha</span></a><a class="signature" href="https://github.com/uzbtrust/design-system"><span class="uzbtrust-mark" aria-hidden="true"></span>Dizayn: <strong>uzbtrust</strong></a></div>
+  <nav class="dock" aria-label="Dock: bo‘limlar va sozlamalar">
+    <ul class="dock-row">
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-open="new-task" aria-label="Yangi vazifa"><svg data-icon="plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button><span class="dock-tip" aria-hidden="true">Yangi vazifa</span></li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-view="today" aria-label="Bugun: 1" aria-current="page"><svg data-icon="house" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="dock-badge is-bad" aria-hidden="true">1</span></button><span class="dock-tip" aria-hidden="true">Bugun</span></li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-view="open" aria-label="Ochiq vazifalar: 3"><svg data-icon="inbox" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="dock-badge" aria-hidden="true">3</span></button><span class="dock-tip" aria-hidden="true">Ochiq vazifalar</span></li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-view="calendar" aria-label="Kalendar"><svg data-icon="calendar-days" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></button><span class="dock-tip" aria-hidden="true">Kalendar</span></li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-view="given" aria-label="Berganlarim: 2"><svg data-icon="send" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span class="dock-badge is-accent" aria-hidden="true">2</span></button><span class="dock-tip" aria-hidden="true">Berganlarim</span></li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-view="repeat" aria-label="Takroriy"><svg data-icon="repeat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button><span class="dock-tip" aria-hidden="true">Takroriy</span></li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-view="stats" aria-label="Statistika"><svg data-icon="bar-chart-3" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></button><span class="dock-tip" aria-hidden="true">Statistika</span></li>
+      <li class="dock-sep" aria-hidden="true"></li>
+      <li class="dock-role">
+        <div class="segmented" role="group" aria-label="Qaysi lavozim ishlari ko‘rinadi">
+          <button type="button" aria-pressed="true">Umumiy</button>
+          <button type="button" aria-pressed="false">Dizayner</button>
+          <button type="button" aria-pressed="false">Dasturchi</button>
+        </div>
+      </li>
+      <li class="dock-sep" aria-hidden="true"></li>
+      <li class="dock-item" data-dock-item>
+        <div class="menu-wrap" data-menu>
+          <button type="button" class="dock-tile" aria-label="Bildirishnomalar: 2 ta yangi" aria-haspopup="dialog" aria-expanded="false"><svg data-icon="bell" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span class="dock-badge is-bad" aria-hidden="true">2</span></button>
+          <div class="menu dock-menu" role="dialog" aria-label="Bildirishnomalar" hidden>
+            <div class="menu-head"><span><strong>Bildirishnomalar</strong><small>2 ta yangi</small></span></div>
+            <button type="button" role="menuitem" class="menu-item">Sizni «Landing» vazifasida eslatishdi</button>
+            <button type="button" role="menuitem" class="menu-item">«Hisobot» tekshiruvga topshirildi</button>
+          </div>
+        </div>
+        <span class="dock-tip" aria-hidden="true">Bildirishnomalar</span>
+      </li>
+      <li class="dock-item" data-dock-item><button type="button" class="dock-tile" data-theme-toggle aria-label="Mavzuni almashtirish"><svg class="theme-icon icon-moon" data-icon="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="theme-icon icon-sun" data-icon="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><span class="dock-tip" aria-hidden="true">Mavzu</span></li>
+      <li class="dock-item" data-dock-item>
+        <div class="menu-wrap" data-menu>
+          <button type="button" class="dock-tile is-avatar" aria-label="Hisob menyusi" aria-haspopup="menu" aria-expanded="false"><span class="avatar">FA</span></button>
+          <div class="menu dock-menu" role="menu" hidden>
+            <div class="menu-head"><span class="avatar">FA</span><span><strong>Foydalanuvchi</strong><small>@foydalanuvchi · Dizayner</small></span></div>
+            <button type="button" role="menuitem" class="menu-item"><svg data-icon="key-round" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Hisob va parol</button>
+            <button type="button" role="menuitem" class="menu-item"><svg data-icon="log-out" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Chiqish</button>
+          </div>
+        </div>
+        <span class="dock-tip" aria-hidden="true">Foydalanuvchi</span>
+      </li>
+      <li class="dock-sep is-shelf" aria-hidden="true"></li>
+      <li class="dock-shelf" role="region" aria-label="Yig‘ilgan oynalar"></li>
+    </ul>
+  </nav>
+</div>
+
+<dialog class="sheet sheet-lg sheet-win" id="new-task" aria-labelledby="new-task-title">
+  <div class="win-dots" role="group" aria-label="Oyna tugmalari">
+    <button type="button" class="win-dot is-close" aria-label="Yopish" title="Yopish"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6l-4.8 4.8" /></svg></button>
+    <button type="button" class="win-dot is-min" aria-label="Yig‘ish" title="Yig‘ish"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.8 6h6.4" /></svg></button>
+    <button type="button" class="win-dot is-zoom" aria-label="Kattalashtirish" title="Kattalashtirish" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="is-fill when-normal" d="M3.4 3.4h3.4L3.4 6.8zM8.6 8.6H5.2l3.4-3.4z" /><path class="is-fill when-zoomed" d="M6.9 2.6v2.5h2.5zM5.1 9.4V6.9H2.6z" /></svg></button>
+  </div>
+  <div class="sheet-head">
+    <div class="sheet-head-text"><p class="eyebrow">Vazifa</p><h2 id="new-task-title">Yangi vazifa</h2></div>
+    <div class="sheet-head-actions"><button type="button" class="icon-button sheet-close" data-close aria-label="Yopish"><svg data-icon="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  </div>
+  <form class="sheet-body form" id="new-task-form" method="dialog">
+    <label class="field"><span class="field-label">Nomi</span><input class="input" name="title" required placeholder="Masalan, landing sahifasi"></label>
+    <label class="field"><span class="field-label">Tavsif <span class="optional">ixtiyoriy</span></span><textarea class="input" name="body" rows="4" placeholder="Nima qilish kerak"></textarea></label>
+    <label class="field"><span class="field-label">Muddat</span><input class="input" type="date" name="due"></label>
+  </form>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-quiet" data-close>Bekor qilish</button>
+    <button type="submit" class="btn btn-primary" form="new-task-form">Yuborish</button>
+  </div>
+</dialog>
+
+<div class="toast-region" aria-live="polite"></div>
+
+<script>
+  // Namuna xulqi (sahifaniki): mavzu, oynani ochish/yopish, bildirishnoma. Qolgani — uzbtrust-glass.js.
+  const doc = document.documentElement;
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+    b.addEventListener("click", () => (doc.dataset.theme = doc.dataset.theme === "dark" ? "light" : "dark")),
+  );
+  const dialog = document.getElementById("new-task");
+  document.querySelectorAll("[data-open]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const d = document.getElementById(b.dataset.open);
+      if (d.hasAttribute("data-minimized")) uzbtrustGlass.restore(d);
+      else if (!d.open) d.showModal();
+    }),
+  );
+  dialog.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+  dialog.addEventListener("close", () => {
+    if (dialog.hasAttribute("data-minimized")) return; // yig‘ildi — yozuvlar saqlanadi
+    if (dialog.returnValue === "sent") toast("Topshiriq yuborildi");
+    dialog.returnValue = "";
+  });
+  document.getElementById("new-task-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    e.target.reset();
+    dialog.close("sent");
+  });
+  function toast(text) {
+    const region = document.querySelector(".toast-region");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    el.innerHTML = '<svg data-icon="circle-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="toast-text"></span>';
+    el.querySelector(".toast-text").textContent = text;
+    region.replaceChildren(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+  // Bo‘lim tanlanganda (rail, tabbar yoki Dock) sarlavha almashadi.
+  const names = { today: "Bugun", open: "Ochiq vazifalar", calendar: "Kalendar", given: "Berganlarim", repeat: "Takroriy", stats: "Statistika" };
+  document.addEventListener("uzbtrust:view", (e) => (document.querySelector("[data-view-title]").textContent = names[e.detail.view]));
+</script>
+</body>
+</html>

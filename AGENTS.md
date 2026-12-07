@@ -2,9 +2,23 @@
 
 Siz (AI agent) bu faylni foydalanuvchi «github.com/uzbtrust/design-system dan foydalan», «uzbtrust uslubida yasa» yoki «dizayn tizimimni ishlat» deganda o‘qiysiz. Vazifa — so‘ralgan narsani (sayt, ilova, test sahifa, PDF, slayd, rasm) shu tizimning rangi, shrifti, komponentlari va resurslari bilan yasash. O‘zingizdan rang, shrift yoki uslub o‘ylab topmang.
 
+## Avval: qaysi tizim
+
+Repoda ikki tizim bor. Qaysi biri kerakligini foydalanuvchi so‘zidan aniqlang:
+
+| Foydalanuvchi yozadi | Tizim | Ulanadi |
+|---|---|---|
+| «design-system **straight**», «Straight», yoki tizim nomini aytmaydi | **Straight** (standart) — sokin, aniq, ortiqchasiz; tekis yuzalar | `dist/uzbtrust.css` |
+| «design-system **glass**», «Glass», «Fazo dizaynida» | **Glass** — Straight + tirik halftone fon, shisha yuzalar, jele harakat, macOS oynalari va Dock | `dist/uzbtrust-glass.css` + `dist/uzbtrust-glass.js` |
+
+- Nomi aytilmagan bo‘lsa — **doim Straight**. Ikkalasini bitta ishda aralashtirmang.
+- Glass faqat veb (sayt, ilova, dashboard). PDF, hujjat, slayd, rasm, chop etish — Straight, Glass so‘ralgan bo‘lsa ham (shisha va tirik fon qog‘ozda ma’nosiz); foydalanuvchiga bir gapda ayting.
+- Glass — Straight ustidagi qatlam: rang, shrift, komponentlar, matn qoidalari va muallif belgisi o‘sha-o‘sha. Glass faqat material, fon, harakat va ilova qobig‘ini qo‘shadi — `glass/README.md`.
+
 ## O‘qish tartibi
 
-1. `docs/brand.md` — brend kitobi: tamoyillar, rang, tipografiya, muhitga qarab qoidalar. **Doim birinchi.**
+1. `docs/brand.md` — brend kitobi: tamoyillar, rang, tipografiya, muhitga qarab qoidalar. **Doim birinchi** (Glass’da ham).
+   Glass bo‘lsa, keyin `glass/README.md` va ishlatadigan Glass komponentlari (`glass/components/<Nom>/README.md`, `example.html`). To‘liq Glass ilova namunasi: `examples/app-glass.html`.
 2. Muhitga qarab: sayt — `docs/04-sayt.md`; matn va til — `docs/01-ovoz.md`; animatsiya — `docs/02-harakat.md`.
 3. Ishlatadigan har bir komponentning `components/<Nom>/README.md` fayli (tuzilma va qoidalar) va `example.html` (tayyor namuna).
 4. Oxirida `docs/03-tekshiruv.md` bo‘yicha tekshiring.
@@ -36,7 +50,13 @@ Bitta CSS fayl — tokenlar va barcha komponentlar:
 </body>
 ```
 
-- Tashqi CSS ulab bo‘lmaydigan muhitda (artifact, sandbox, bitta faylli HTML): `dist/uzbtrust.css` matnini `<style>` ichiga qo‘ying.
+- **Glass:** `uzbtrust.css` o‘rniga `uzbtrust-glass.css` (ichida Straight ham bor — ikkalasini ulamang) va shu zahoti undan keyin, `<head>` da, `defer` siz:
+  ```html
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/dist/uzbtrust-glass.css">
+  <script src="https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/dist/uzbtrust-glass.js"></script>
+  ```
+  JS fonni (halftone), jele belgilarni, oyna tugmalarini va Dock’ni o‘zi ishga tushiradi; DOM ni kuzatadi, React/Vue’da ham bir marta yuklash yetadi. `theme-color`: yorug‘ `#f7f6ff`, qorong‘i `#030507`.
+- Tashqi CSS ulab bo‘lmaydigan muhitda (artifact, sandbox, bitta faylli HTML): `dist/uzbtrust.css` matnini (Glass’da — `uzbtrust-glass.css` va `uzbtrust-glass.js` matnini) `<style>` va `<script>` ichiga qo‘ying.
 - React, Vue va boshqalar: shu CSS'ni global ulang, komponent README'sidagi HTML tuzilmasini o‘sha freymvorkda takrorlang. Klass nomlari o‘zgarmaydi.
 - Rang, oraliq, radius, soya — faqat `var(--…)` orqali. Hex yoki px'ni qo‘lda yozmang. Barcha tokenlar: `tokens.json`.
 - Mavzu: `<html data-theme="light|dark|print">`. Bitta blokni qorong‘u qilish: o‘sha blokka `data-theme="dark"`.
@@ -53,6 +73,10 @@ Bitta CSS fayl — tokenlar va barcha komponentlar:
 | Savol-javob | `Accordion` |
 | Sahifa boshi | `Hero` (`<section class="hero wrap">`), video bo‘lsa `VideoHero` |
 | Yuborilgandan keyingi xabar | `Notice` (joyida) yoki `Toast` |
+| Glass: ilova qobig‘i (bo‘limlar paneli, telefonda pastki panel) | `glass/components/AppShell` |
+| Glass: varaq — macOS oynasi (yopish, yig‘ish, kattalashtirish) | `glass/components/Window` |
+| Glass: pastdagi panel (to‘liq ekranda chap panel o‘rnida) | `glass/components/Dock` |
+| Glass: shisha karta, fon, harakat | `glass/components/Material` · `Backdrop` · `Motion` |
 
 ## Resurslar
 
@@ -62,7 +86,7 @@ Logo, ikon va belgilarni shu repodan oling. Qayta chizmang, taxminiy nusxa yasam
 |---|---|
 | Logo (bo‘sh joyli, favicon/ikonka) | `https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/assets/Logos/uzbtrust-logo.svg` |
 | Yulduz (matn yonida, navigatsiyada) | `https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/assets/Logos/uzbtrust-star.svg` |
-| Ikonlar (Lucide 0.577.0, 43 ta) | `https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/assets/Icons/<nom>.svg` |
+| Ikonlar (Lucide 0.577.0, 48 ta) | `https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/assets/Icons/<nom>.svg` |
 | Mahsulot belgisi namunalari | `assets/Marks/` |
 
 - Ikonni sahifaga inline SVG qilib qo‘ying: `stroke="currentColor"`, `stroke-width="1.75"`, 16–24px. Kerakli ikon yo‘q bo‘lsa — Lucide 0.577.0 dan xuddi shu parametrlar bilan.
@@ -102,9 +126,10 @@ Shu tizimda yasalgan **har bir ishda** muallif belgisi — yulduz va nik — tur
 
 - **Sayt:** `Ribbon` → `GlobalNav` → `LocalNav` → (`ChapterNav`) → `Tile` to‘ri, `Hero` yoki `VideoHero` → `bg` / `bg-alt` band'lar (`InfoCard`, `Gallery`, `Specs`, `Accordion`, «Batafsil» uchun `Modal`) → `Footer`. To‘liq namuna: `examples/site.html`.
 - **Ilova:** `Topbar` → `PageHead` → `Facts` → `InsetList` / `Card` / `StatsTable`.
+- **Glass ilova:** `AppShell` (`Topbar` + chap panel + telefonda pastki panel) → `PageHead` → `Segmented` → `InsetList` / `Card`; dialoglar — `Window`; kompyuterda to‘liq ekranda — `Dock` (imzo `dock-mark` da). Namuna: `examples/app-glass.html`.
 - **PDF va hujjat:** `data-theme="print"`, `DocumentPage` komponenti, `docs/brand.md` → «Hujjat va PDF».
 - **Slayd, rasm, ijtimoiy tarmoq:** `docs/brand.md` → «Taqdimot va slayd», «Rasm, ijtimoiy tarmoq, grafik».
 
 ## Tizimni o‘zgartirish
 
-Faqat foydalanuvchi so‘rasa. `tokens.json` yoki `components/bundle.css` o‘zgargach, `python3 scripts/build.py` bilan `dist/` ni qayta yig‘ing.
+Faqat foydalanuvchi so‘rasa. `tokens.json`, `components/bundle.css`, `glass/glass.css` yoki `glass/glass.js` o‘zgargach, `python3 scripts/build.py` bilan `dist/` ni qayta yig‘ing (Straight va Glass birga yig‘iladi).

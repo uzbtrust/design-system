@@ -2,6 +2,13 @@
 
 uzbtrust — har qanday ish uchun yagona vizual til: veb-ilova, sayt, PDF hujjat, taqdimot, rasm yoki grafik. Kayfiyati — **sokin, diqqatli, ortiqchasiz**. Natija qaysi ko‘rinishda bo‘lmasin, bir qo‘l ishi ekani bilinib turadi.
 
+## Ikki tizim: Straight va Glass
+
+- **Straight** (standart) — shu kitob: tekis yuzalar, sokin harakat. Foydalanuvchi tizim nomini aytmasa — doim Straight.
+- **Glass** — Straight ustidagi qatlam (Fazo Task dizayni): tirik halftone fon, shisha yuzalar, jele harakat, macOS
+  oynalari va Dock. Foydalanuvchi «glass» desa. Rang, shrift, komponent, matn va muallif belgisi qoidalari — shu
+  kitobniki; Glass qo‘shadiganlari — `glass/README.md`. Glass faqat veb uchun: PDF, hujjat, slayd va rasm doim Straight.
+
 ## «uzbtrust'ni ishlat» deyilganda
 
 Bu bo‘lim — tizimni qo‘llaydigan har kim (inson yoki agent) uchun qisqa buyruqlar.
@@ -126,7 +133,7 @@ Tuzilma, ma’lumot va funksiya o‘zgarmaydi — faqat ko‘rinish va ovoz.
 - **Tizim:** Lucide (`lucide-react` / `lucide` 0.577.0), chiziq 1.75 — matnning oddiy og‘irligiga mos (kichik meta ikonlarida 1.8). Tanlangan holatda ikon to‘ldirilgan variantga o‘tadi. O‘lchami 16–24px, matn bilan bir chiziqda. Rangi `currentColor` — odatda `fg-2`/`fg-3`, faol holatda `accent-ink`.
 - **Qo‘lda chizilgan ikon** kerak bo‘lsa: 24×24 viewBox, 1.5px yumaloq uchli chiziq, Lucide ruhida.
 - Emoji va ikon-shrift yo‘q. Tipografik belgilar mumkin: `›` (davomi), `·` (ajratuvchi), `—`.
-- `assets/Icons` — 43 ta Lucide ikonining aynan nusxasi (fayllarda standart chiziq 2 va #6e6e73; kodda `stroke-width="1.75"` va `currentColor`). Kerakli ikon bu yerda bo‘lmasa, Lucide'dan oling.
+- `assets/Icons` — 48 ta Lucide ikonining aynan nusxasi (fayllarda standart chiziq 2 va #6e6e73; kodda `stroke-width="1.75"` va `currentColor`). Kerakli ikon bu yerda bo‘lmasa, Lucide'dan oling.
 - Holat belgilari (`StatusGlyph`): bo‘sh doira → yarim to‘ldirilgan → nuqtali doira → belgili to‘la doira → ✕ li doira.
 
 ## Logo va wordmark

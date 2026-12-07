@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """uzbtrust — dist/ fayllarini yig‘adi.
 
-tokens.json            → dist/tokens.css   (CSS o‘zgaruvchilar, mavzular, type klasslari)
-tokens.css + bundle.css → dist/uzbtrust.css (sahifaga ulanadigan bitta fayl)
+Ikki tizim:
+  Straight (standart)
+    tokens.json             → dist/tokens.css         (CSS o‘zgaruvchilar, mavzular, type klasslari)
+    tokens.css + bundle.css → dist/uzbtrust.css       (sahifaga ulanadigan bitta fayl)
+  Glass (Straight ustida, Fazo dizayni)
+    uzbtrust.css + glass/glass.css → dist/uzbtrust-glass.css
+    glass/glass.js                 → dist/uzbtrust-glass.js
 
 Ishga tushirish (repo ildizidan):  python3 scripts/build.py
 Faqat standart kutubxona ishlatiladi.
@@ -14,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOKENS = ROOT / "tokens.json"
 BUNDLE = ROOT / "components" / "bundle.css"
+GLASS_CSS = ROOT / "glass" / "glass.css"
+GLASS_JS = ROOT / "glass" / "glass.js"
 DIST = ROOT / "dist"
 
 HEADER = "/* uzbtrust — generated from tokens.json */\n"
@@ -90,9 +97,13 @@ def main():
     bundle = BUNDLE.read_text(encoding="utf-8")
     DIST.mkdir(exist_ok=True)
     (DIST / "tokens.css").write_text(LICENSE_NOTE + tokens_css, encoding="utf-8")
-    (DIST / "uzbtrust.css").write_text(LICENSE_NOTE + tokens_css + "\n" + bundle, encoding="utf-8")
-    print(f"dist/tokens.css   {len(tokens_css):>7} bayt")
-    print(f"dist/uzbtrust.css {len(tokens_css) + len(bundle) + 1:>7} bayt")
+    straight = LICENSE_NOTE + tokens_css + "\n" + bundle
+    (DIST / "uzbtrust.css").write_text(straight, encoding="utf-8")
+    glass = straight + "\n" + GLASS_CSS.read_text(encoding="utf-8")
+    (DIST / "uzbtrust-glass.css").write_text(glass, encoding="utf-8")
+    (DIST / "uzbtrust-glass.js").write_text(GLASS_JS.read_text(encoding="utf-8"), encoding="utf-8")
+    for name in ("tokens.css", "uzbtrust.css", "uzbtrust-glass.css", "uzbtrust-glass.js"):
+        print(f"dist/{name:<19} {(DIST / name).stat().st_size:>7} bayt")
 
 
 if __name__ == "__main__":

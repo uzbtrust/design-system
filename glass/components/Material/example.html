@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material — Glass</title>
+<script>document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</script>
+<link rel="stylesheet" href="../../../dist/uzbtrust-glass.css">
+<script src="../../../dist/uzbtrust-glass.js"></script>
+<link rel="icon" type="image/png" href="../../../assets/Logos/uzbtrust-logo.png">
+<style>
+  .pv { max-width: 980px; margin: 0 auto; padding: 48px 24px 24px; }
+  .pv-stack { display: flex; flex-direction: column; gap: 28px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+</style>
+</head>
+<body>
+<main class="pv pv-stack">
+  <header class="page-head"><div class="page-head-text">
+    <p class="eyebrow"><span class="eyebrow-accent">Glass</span> · Komponent</p>
+    <h1 class="page-title">Shisha yuzalar.<span class="dim">Fon xiralashib ko‘rinadi.</span></h1>
+    <p class="page-lead">Kartalar, ro‘yxat, varaq, menyu va xabar — shisha. Tugma, maydon va varaq ichidagi karta — to‘liq rang.</p>
+  </div></header>
+  <div class="pv-row"><button type="button" class="btn btn-quiet btn-sm" data-theme-toggle><svg class="theme-icon icon-moon" data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="theme-icon icon-sun" data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Mavzu</button>
+    <button type="button" class="btn btn-primary btn-sm" data-open="sheet">Varaqni ochish</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-toast>Xabar</button>
+    <div class="menu-wrap" data-menu>
+      <button type="button" class="btn btn-quiet btn-sm" aria-haspopup="menu" aria-expanded="false">Menyu</button>
+      <div class="menu" role="menu" hidden style="left: 0; right: auto;">
+        <button type="button" role="menuitem" class="menu-item"><svg data-icon="key-round" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Hisob va parol</button>
+        <button type="button" role="menuitem" class="menu-item"><svg data-icon="log-out" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Chiqish</button>
+      </div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card-item"><a class="card-tile" href="#"><div class="card-top"><p class="eyebrow">Karta</p></div><div class="card-body"><h3 class="card-title">card-tile</h3><p class="card-lead">Shisha, hoverda to‘qroq.</p></div></a></div>
+    <div class="card-item"><a class="card-tile" href="#"><div class="card-top"><p class="eyebrow">Karta</p></div><div class="card-body"><h3 class="card-title">.glass</h3><p class="card-lead">Har qanday blok uchun.</p></div></a></div>
+  </div>
+  <ul class="inset-list"><li class="list-row"><button class="row-open" type="button"><span class="row-main"><span class="row-title">Shisha ro‘yxat</span><span class="row-desc">inset-list — --glass-card</span></span><svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li><li class="list-row"><button class="row-open" type="button"><span class="row-main"><span class="row-title">Ichida karta yo‘q</span><span class="row-desc">shisha ichida shisha bo‘lmaydi</span></span><svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li><li class="list-row"><button class="row-open" type="button"><span class="row-main"><span class="row-title">Hover</span><span class="row-desc">Straight’dagidek fill</span></span><svg class="row-chevron" data-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li></ul>
+</main>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
+  <div class="sheet-head"><div class="sheet-head-text"><p class="eyebrow">Varaq</p><h2 id="sheet-t">Shisha varaq</h2></div>
+    <div class="sheet-head-actions"><button type="button" class="icon-button sheet-close" data-close aria-label="Yopish"><svg data-icon="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+  <div class="sheet-body"><dl class="props"><div class="prop"><dt>Yuza</dt><dd>--glass-sheet</dd></div><div class="prop"><dt>Ichki karta</dt><dd>--glass-sheet-card</dd></div></dl></div>
+  <div class="sheet-foot"><button type="button" class="btn btn-primary" data-close>Tushunarli</button></div>
+</dialog>
+<div class="toast-region" aria-live="polite"></div>
+<div class="signature-row"><a class="signature" href="https://github.com/uzbtrust/design-system"><span class="uzbtrust-mark" aria-hidden="true"></span>Dizayn: <strong>uzbtrust</strong></a></div>
+<script>
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => {
+    const d = document.documentElement;
+    d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+  }));
+</script>
+<script>
+  const sheet = document.getElementById("sheet");
+  document.querySelector("[data-open]").addEventListener("click", () => sheet.showModal());
+  sheet.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet.close()));
+  document.querySelector("[data-toast]").addEventListener("click", () => {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    el.innerHTML = '<svg data-icon="circle-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="toast-text">Saqlandi</span>';
+    document.querySelector(".toast-region").replaceChildren(el);
+    setTimeout(() => el.remove(), 3200);
+  });
+</script>
+</body>
+</html>

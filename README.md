@@ -2,14 +2,34 @@
 
 Har qanday ish uchun yagona vizual til: sayt, veb-ilova, PDF hujjat, taqdimot, rasm. Kayfiyati — **sokin, aniq, ortiqchasiz**. Bitta urg‘u rangi (`#0071e3`), tizim shrifti, katta sarlavhalar va ko‘p bo‘sh joy.
 
+## Ikki tizim
+
+| | Straight (standart) | Glass |
+|---|---|---|
+| Kayfiyat | Tekis, sokin yuzalar | Tirik halftone fon, ustida shisha yuzalar, jele harakat |
+| Qayerda | Hamma joyda: sayt, ilova, PDF, slayd, rasm | Faqat veb: ilova, ish maydoni, dashboard, interaktiv sayt |
+| Qo‘shimcha | — | macOS oynalari (yopish, yig‘ish, kattalashtirish), Dock, chap panel va telefonda pastki panel |
+| Ulash | `dist/uzbtrust.css` | `dist/uzbtrust-glass.css` + `dist/uzbtrust-glass.js` |
+| Qoidalar | [docs/brand.md](docs/brand.md), [components](components) | Straight + [glass/README.md](glass/README.md), [glass/components](glass/components) |
+
+Glass — Straight’ning ustidagi qatlam (Fazo Task dizayni): rang, shrift, komponentlar va muallif belgisi bir xil.
+Tizim nomi aytilmasa — Straight.
+
 ## Tez boshlash
 
 Namunalarni brauzerda ko‘rish: [uzbtrust.github.io/design-system](https://uzbtrust.github.io/design-system/)
 
-Sahifaga bitta fayl ulanadi — tokenlar va 43 ta komponent:
+Straight — bitta fayl, tokenlar va 43 ta komponent:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/dist/uzbtrust.css">
+```
+
+Glass — Straight ichida, ustiga qatlam va xulq (`<head>` da, `defer` siz):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/dist/uzbtrust-glass.css">
+<script src="https://cdn.jsdelivr.net/gh/uzbtrust/design-system@v1/dist/uzbtrust-glass.js"></script>
 ```
 
 ```html
@@ -28,6 +48,8 @@ Istalgan AI'ga (Claude, ChatGPT, Cursor…) shunday yozing:
 
 > Dizayn uchun github.com/uzbtrust/design-system dan foydalan.
 
+Qaysi tizim — so‘zda ayting: «github.com/uzbtrust/design-system **straight**’ni ishlat» yoki «github.com/uzbtrust/design-system **glass**’ni ishlat». Aytilmasa — Straight.
+
 Agent `AGENTS.md` ni o‘qiydi: qaysi faylni qachon ochish, CSS'ni qanday ulash, logo va ikonlarni qayerdan olish, qaysi qoidalarga amal qilish shu yerda yozilgan.
 
 Har bir ishga muallif belgisi — yulduz va nik — qo‘yiladi va olib tashlanmaydi: veb-sahifada favicon va pastda «Dizayn: uzbtrust» imzosi, faylda (PDF, hujjat, taqdimot, rasm) burchakda yulduz va «Abdurakhmonov».
@@ -42,12 +64,15 @@ Har bir ishga muallif belgisi — yulduz va nik — qo‘yiladi va olib tashlanm
 | `tokens.json` | Barcha tokenlar: rang (3 mavzu), tipografiya, oraliq, radius, soya, maket |
 | `components/bundle.css` | Komponentlar uslublari (manba) |
 | `components/<Nom>/` | Har komponent: `README.md` (tuzilma, qoidalar) va `example.html` (namuna) |
-| `dist/uzbtrust.css` | Ulanadigan fayl: `tokens.css` + `bundle.css` |
+| `dist/uzbtrust.css` | Straight: ulanadigan fayl — `tokens.css` + `bundle.css` |
+| `dist/uzbtrust-glass.css` · `dist/uzbtrust-glass.js` | Glass: Straight + `glass/glass.css`; fon, jele, oynalar va Dock xulqi |
+| `glass/` | Glass manbasi (`glass.css`, `glass.js`), qoidalari (`README.md`) va komponentlari (`components/<Nom>/`) |
+| `examples/app-glass.html` | To‘liq Glass ilova namunasi |
 | `dist/tokens.css` | Faqat tokenlar (CSS o‘zgaruvchilar va type klasslari) |
 | `fonts/` | Inter 4.1 (variable) — SF yo‘q qurilmalar uchun uning o‘rnini bosuvchi, OFL |
-| `assets/Logos` · `Icons` · `Marks` | Logo (PNG), 43 ta Lucide ikoni (SVG), mahsulot belgisi namunalari |
+| `assets/Logos` · `Icons` · `Marks` | Logo (PNG), 48 ta Lucide ikoni (SVG), mahsulot belgisi namunalari |
 | `examples/site.html` | To‘liq sayt namunasi |
-| `scripts/build.py` | `dist/` ni qayta yig‘adi |
+| `scripts/build.py` | `dist/` ni qayta yig‘adi (Straight va Glass) |
 | `LICENSE` · `NOTICE.md` | CC BY 4.0 matni; muallifni ko‘rsatish shakli va istisnolar |
 
 ## Komponentlar
@@ -58,6 +83,7 @@ Har bir ishga muallif belgisi — yulduz va nik — qo‘yiladi va olib tashlanm
 - **Formalar:** [Field](components/Field) · [PillField](components/PillField) · [StackedFields](components/StackedFields) · [DatePicker](components/DatePicker) · [DropZone](components/DropZone)
 - **Ro‘yxat, karta, ma’lumot:** [InsetList](components/InsetList) · [Card](components/Card) · [LinkCard](components/LinkCard) · [StatsTable](components/StatsTable) · [BarChart](components/BarChart) · [Progress](components/Progress)
 - **Holat va xabar:** [Notice](components/Notice) · [Toast](components/Toast) · [Sheet](components/Sheet) · [Empty](components/Empty) · [StatusGlyph](components/StatusGlyph) · [Tag](components/Tag) · [Stars](components/Stars) · [Avatar](components/Avatar)
+- **Glass:** [Backdrop](glass/components/Backdrop) · [Material](glass/components/Material) · [AppShell](glass/components/AppShell) · [Window](glass/components/Window) · [Dock](glass/components/Dock) · [Motion](glass/components/Motion)
 
 ## Shrift
 
