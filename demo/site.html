@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozor — onlayn do‘kon bir kechada</title>
+<meta name="description" content="Bozor: do‘kon, to‘lov, yetkazish va hisobot bitta joyda. uzbtrust dizayn tizimi ko‘rgazmasi.">
+<link rel="icon" type="image/png" href="../assets/Logos/uzbtrust-logo.png">
+<link rel="icon" type="image/svg+xml" href="../assets/Logos/uzbtrust-logo.svg">
+<script>document.documentElement.dataset.theme = (() => { try { return sessionStorage.getItem("bozor-theme") || ""; } catch (e) { return ""; } })() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+<!-- system -->
+<script src="../demo.js"></script>
+</head>
+<body>
+<aside class="ribbon" aria-label="E’lon">
+  <p class="ribbon-text">Bozor 2.0: to‘lov va yetkazish endi bitta oynada. <a class="link-more" href="#imkoniyatlar">Ko‘rish</a></p>
+</aside>
+
+<nav class="globalnav" aria-label="Asosiy">
+  <div class="globalnav-inner">
+    <a class="globalnav-brand" href="site.html"><span class="uzbtrust-mark" role="img" aria-label="Bozor"></span></a>
+    <ul class="globalnav-list" id="gn-list">
+      <li><a class="globalnav-link" href="site.html" aria-current="page">Bosh sahifa</a></li>
+      <li><a class="globalnav-link" href="#imkoniyatlar">Imkoniyatlar</a></li>
+      <li><a class="globalnav-link" href="#narxlar">Narxlar</a></li>
+      <li><a class="globalnav-link" href="#savollar">Savollar</a></li>
+      <li><a class="globalnav-link" href="#aloqa">Aloqa</a></li>
+      <li><a class="globalnav-link" href="app.html">Kabinet</a></li>
+    </ul>
+    <div class="globalnav-actions">
+      <button class="globalnav-icon" type="button" aria-label="Qidirish"><svg data-icon="search" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+      <button class="globalnav-icon theme-toggle" type="button" data-theme-toggle aria-label="Mavzuni almashtirish"><svg class="theme-icon icon-moon" data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="theme-icon icon-sun" data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button class="globalnav-icon globalnav-menu" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="gn-list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="line line-1" d="M4 8.5h16" /><path class="line line-2" d="M4 15.5h16" /></svg></button>
+    </div>
+  </div>
+</nav>
+
+<nav class="localnav" aria-label="Sahifa bo‘limlari">
+  <div class="localnav-inner">
+    <a class="localnav-title" href="site.html">Bozor</a>
+    <ul class="localnav-links" id="ln-links">
+      <li><a class="localnav-link" aria-current="page">Umumiy</a></li>
+      <li><a class="localnav-link" href="#imkoniyatlar">Imkoniyatlar</a></li>
+      <li><a class="localnav-link" href="#narxlar">Narxlar</a></li>
+      <li><a class="localnav-link" href="#savollar">Savollar</a></li>
+    </ul>
+    <button class="localnav-toggle" type="button" aria-label="Bo‘limlar" aria-expanded="false" aria-controls="ln-links"><svg data-icon="chevron-down" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <a class="btn btn-primary btn-xs" href="app.html">Sinab ko‘rish</a>
+  </div>
+</nav>
+
+<main>
+  <section class="tile-grid" aria-label="Asosiy">
+    <article class="tile tile-hero" data-theme="dark">
+      <div class="tile-copy">
+        <p class="eyebrow eyebrow-new">Yangi</p>
+        <h1 class="tile-title">Do‘koningiz. Bir kechada onlayn.</h1>
+        <p class="tile-sub">Mahsulot, to‘lov, yetkazish va hisobot — bitta joyda.</p>
+        <div class="tile-ctas">
+          <a class="btn btn-primary" href="app.html">Boshlash</a>
+          <button class="btn btn-secondary" type="button" data-open="about">Batafsil</button>
+        </div>
+        <p class="tile-callout">14 kun bepul · karta shart emas</p>
+      </div>
+      <div class="tile-media" aria-hidden="true">
+        <ul class="inset-list demo-mini">
+          <li class="list-row is-in_progress"><span class="row-glyph"><svg class="glyph glyph-in_progress" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span><span class="row-open"><span class="row-main"><span class="row-title">Qishki kurtka</span><span class="row-desc">Yo‘lda · 2 soatda</span></span><span class="row-meta"><span class="tag">680 000 so‘m</span></span></span></li>
+          <li class="list-row is-done"><span class="row-glyph"><svg class="glyph glyph-done" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span><span class="row-open"><span class="row-main"><span class="row-title">Charm sumka</span><span class="row-desc">Yetkazildi</span></span><span class="row-meta"><span class="tag">420 000 so‘m</span></span></span></li>
+          <li class="list-row is-todo"><span class="row-glyph"><svg class="glyph glyph-todo" viewBox="0 0 24 24" aria-hidden="true"><circle class="glyph-ring" cx="12" cy="12" r="10" /><path class="glyph-half" d="M12 5.5a6.5 6.5 0 0 0 0 13Z" /><circle class="glyph-dot" cx="12" cy="12" r="4" /><circle class="glyph-fill" cx="12" cy="12" r="10" /><path class="glyph-mark" d="m7.6 12.3 3 3 5.8-6.3" /><path class="glyph-cross" d="m8.5 8.5 7 7m0-7-7 7" /></svg></span><span class="row-open"><span class="row-main"><span class="row-title">Sport poyabzal</span><span class="row-desc">Yangi buyurtma</span></span><span class="row-meta"><span class="tag">510 000 so‘m</span></span></span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="tile">
+      <div class="tile-copy">
+        <h2 class="tile-title">To‘lov.</h2>
+        <p class="tile-sub">Karta, Payme, Click — bitta tugmada.</p>
+        <div class="tile-ctas"><a class="btn btn-primary" href="#narxlar">Tariflar</a></div>
+      </div>
+      <div class="tile-media" aria-hidden="true">
+        <ul class="stat-list"><li class="stat"><span class="stat-num">3 s</span><span class="stat-label">to‘lov vaqti</span></li><li class="stat"><span class="stat-num">0%</span><span class="stat-label">ulanish</span></li></ul>
+      </div>
+    </article>
+    <article class="tile" data-theme="dark">
+      <div class="tile-copy">
+        <h2 class="tile-title">Yetkazish.</h2>
+        <p class="tile-sub">Toshkent bo‘ylab ikki soatda.</p>
+        <div class="tile-ctas"><a class="btn btn-primary" href="app.html">Kuzatish</a><a class="btn btn-secondary" href="#savollar">Savollar</a></div>
+      </div>
+      <div class="tile-media" aria-hidden="true">
+        <ol class="steps demo-steps" style="grid-template-columns: repeat(3, 1fr)" aria-label="Bosqich">
+          <li class="is-done"><span class="step-dot"><svg data-icon="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="step-label">Qabul</span></li>
+          <li class="is-current" aria-current="step"><span class="step-dot">2</span><span class="step-label">Yo‘lda</span></li>
+          <li><span class="step-dot">3</span><span class="step-label">Eshikda</span></li>
+        </ol>
+      </div>
+    </article>
+  </section>
+
+  <section class="band" aria-label="Raqamlar">
+    <div class="narrow intro">
+      <p class="copy-highlight"><strong>Do‘kon ochish — bir kechalik ish.</strong> Qolgan vaqtingiz mijozga qoladi: to‘lov, ombor va yetkazishni Bozor o‘zi hisoblaydi. <strong>Siz faqat sotasiz.</strong></p>
+      <ul class="stat-list">
+        <li class="stat"><span class="stat-num">12 000</span><span class="stat-label">do‘kon</span></li>
+        <li class="stat"><span class="stat-num">2 soat</span><span class="stat-label">yetkazish</span></li>
+        <li class="stat"><span class="stat-num">4,9</span><span class="stat-label">o‘rtacha baho</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="imkoniyatlar" aria-label="Imkoniyatlar">
+    <nav class="chapternav" aria-label="Bo‘limlar">
+      <ul class="chapternav-items">
+      <li><a class="chapternav-link" href="#imkoniyatlar" aria-current="page"><span class="chapternav-icon"><svg data-icon="package" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><span class="chapternav-label">Mahsulotlar</span></a></li>
+      <li><a class="chapternav-link" href="#imkoniyatlar"><span class="chapternav-icon"><svg data-icon="shopping-bag" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></span><span class="chapternav-label">Buyurtmalar</span></a></li>
+      <li><a class="chapternav-link" href="#imkoniyatlar"><span class="chapternav-icon"><svg data-icon="credit-card" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span><span class="chapternav-label">To‘lovlar</span></a></li>
+      <li><a class="chapternav-link" href="#imkoniyatlar"><span class="chapternav-icon"><svg data-icon="truck" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span class="chapternav-new">Yangi</span><span class="chapternav-label">Yetkazish</span></a></li>
+      <li><a class="chapternav-link" href="#imkoniyatlar"><span class="chapternav-icon"><svg data-icon="bar-chart-3" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="chapternav-label">Hisobotlar</span></a></li>
+      </ul>
+    </nav>
+    <div class="narrow">
+      <div class="band-head"><h2 class="band-title">Imkoniyatlar.</h2><a class="link-more" href="app.html">Kabinetni ko‘rish</a></div>
+      <div class="info-grid is-3">
+      <article class="info-card"><h3 class="info-title">Do‘kon bir kechada</h3><p class="info-text">Shablon tanlang, mahsulotlarni yuklang — sayt tayyor. Dasturchi kerak emas.</p><a class="btn btn-primary btn-xs" href="app.html">Ko‘rish</a></article>
+      <article class="info-card"><h3 class="info-title">To‘lov bitta tugmada</h3><p class="info-text">Karta, Payme, Click va naqd pul — mijoz o‘ziga qulayini tanlaydi.</p><a class="btn btn-primary btn-xs" href="app.html">Ko‘rish</a></article>
+      <article class="info-card"><h3 class="info-title">Yetkazish kuzatuvi</h3><p class="info-text">Har buyurtma qayerdaligini siz ham, mijoz ham ko‘rib turadi.</p><a class="btn btn-primary btn-xs" href="app.html">Ko‘rish</a></article>
+      <article class="info-card"><h3 class="info-title">Ombor o‘zi sanaydi</h3><p class="info-text">Mahsulot tugayotganini oldindan aytadi, ortiqcha buyurtma tushmaydi.</p><a class="btn btn-primary btn-xs" href="app.html">Ko‘rish</a></article>
+      <article class="info-card"><h3 class="info-title">Hisobot har kuni</h3><p class="info-text">Savdo, foyda va eng yaxshi mahsulotlar — ertalab bir qarashda.</p><a class="btn btn-primary btn-xs" href="app.html">Ko‘rish</a></article>
+      <article class="info-card"><h3 class="info-title">Telegram’da ham</h3><p class="info-text">Do‘koningiz Telegram botda ham ishlaydi: o‘sha mahsulotlar, o‘sha narxlar.</p><a class="btn btn-primary btn-xs" href="app.html">Ko‘rish</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Fikrlar">
+    <div class="band-head"><h2 class="band-title">Do‘kon egalari aytadi.</h2></div>
+    <div class="gallery">
+      <ul class="gallery-track">
+        <li class="gallery-item"><figure class="gallery-card">
+          <figcaption class="gallery-caption copy-highlight is-sm"><strong>Buyurtmalar ikki baravar ko‘paydi.</strong> Oldin Instagram’dagi xabarlarga javob berib ulgurmasdik. Endi mijoz o‘zi tanlaydi va to‘laydi.</figcaption>
+          <div class="demo-tags"><span class="tag">Kiyim do‘koni</span><span class="tag">Toshkent</span><span class="tag">8 oy</span></div>
+        </figure></li>
+        <li class="gallery-item"><figure class="gallery-card">
+          <figcaption class="gallery-caption copy-highlight is-sm"><strong>Ombor endi tartibda.</strong> Qaysi o‘lcham qolganini telefonda ko‘raman. Do‘konga borib sanash shart emas.</figcaption>
+          <div class="demo-tags"><span class="tag">Poyabzal do‘koni</span><span class="tag">Samarqand</span><span class="tag">1 yil</span></div>
+        </figure></li>
+        <li class="gallery-item"><figure class="gallery-card">
+          <figcaption class="gallery-caption copy-highlight is-sm"><strong>Kechqurun ham savdo bor.</strong> Sayt yopilmaydi: tunda kelgan buyurtmalarni ertalab yetkazib beramiz.</figcaption>
+          <div class="demo-tags"><span class="tag">Gul do‘koni</span><span class="tag">Buxoro</span><span class="tag">5 oy</span></div>
+        </figure></li>
+        <li class="gallery-item"><figure class="gallery-card">
+          <figcaption class="gallery-caption copy-highlight is-sm"><strong>Hisobot vaqtni tejaydi.</strong> Har dushanba qaysi mahsulot ketganini ko‘rib, buyurtma beramiz.</figcaption>
+          <div class="demo-tags"><span class="tag">Oziq-ovqat</span><span class="tag">Namangan</span><span class="tag">2 yil</span></div>
+        </figure></li>
+      </ul>
+      <div class="gallery-controls">
+        <div class="dotnav"><button class="dotnav-dot" type="button" aria-label="1-karta" aria-current="true"></button><button class="dotnav-dot" type="button" aria-label="2-karta" aria-current="false"></button><button class="dotnav-dot" type="button" aria-label="3-karta" aria-current="false"></button><button class="dotnav-dot" type="button" aria-label="4-karta" aria-current="false"></button></div>
+        <div class="paddlenav">
+          <button class="paddle" type="button" data-dir="-1" aria-label="Oldingi" disabled><svg data-icon="chevron-left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="paddle" type="button" data-dir="1" aria-label="Keyingi"><svg data-icon="chevron-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="narxlar" aria-label="Narxlar">
+    <div class="narrow">
+      <div class="band-head"><h2 class="band-title">Narxlar.</h2></div>
+    <section class="specs" style="--specs-cols: 3" aria-label="Tariflar">
+      <div class="specs-head">
+        <span></span>
+        <h3 class="specs-col-title">Boshlang‘ich<small>Bepul, 14 kun</small></h3>
+        <h3 class="specs-col-title">Biznes<small>149 000 so‘m / oy</small></h3>
+        <h3 class="specs-col-title">Korporativ<small>Kelishiladi</small></h3>
+      </div>
+      <div class="specs-row">
+        <h4 class="specs-label">Mahsulotlar</h4>
+        <div class="specs-cell"><p class="specs-value">50 ta</p><p class="specs-note">Rasm bilan</p></div>
+        <div class="specs-cell"><p class="specs-value">Cheksiz</p><p class="specs-note">Variantlar va o‘lchamlar</p></div>
+        <div class="specs-cell"><p class="specs-value">Cheksiz</p><p class="specs-note">Bir nechta ombor</p></div>
+      </div>
+      <div class="specs-row">
+        <h4 class="specs-label">To‘lov</h4>
+        <div class="specs-cell"><ul class="specs-list"><li>Naqd</li><li>Karta</li></ul></div>
+        <div class="specs-cell"><ul class="specs-list"><li>Naqd</li><li>Karta</li><li>Payme, Click</li></ul></div>
+        <div class="specs-cell"><ul class="specs-list"><li>Hammasi</li><li>Bo‘lib to‘lash</li></ul></div>
+      </div>
+      <div class="specs-row">
+        <h4 class="specs-label">Domen</h4>
+        <div class="specs-cell"><span class="specs-none">—</span></div>
+        <div class="specs-cell"><p class="specs-value">O‘zingizniki</p><p class="specs-note">Sertifikat bilan</p></div>
+        <div class="specs-cell"><p class="specs-value">Bir nechta</p><p class="specs-note">Har filialga</p></div>
+      </div>
+      <div class="specs-row">
+        <h4 class="specs-label">Hisobot</h4>
+        <div class="specs-cell"><p class="specs-value">Haftalik</p><p class="specs-note">Savdo</p></div>
+        <div class="specs-cell"><p class="specs-value">Kunlik</p><p class="specs-note">Savdo va foyda</p></div>
+        <div class="specs-cell"><p class="specs-value">Real vaqt</p><p class="specs-note">API orqali</p></div>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  <section class="band" id="savollar" aria-label="Savollar">
+    <div class="narrow">
+      <div class="band-head"><h2 class="band-title">Savollar.</h2></div>
+      <div class="accordion">
+        <details class="accordion-item" name="faq" open>
+          <summary class="accordion-head"><span>Qancha vaqtda do‘kon ochaman?</span><svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /><path class="v" d="M12 5v14" /></svg></summary>
+          <div class="accordion-body"><p>Odatda bir kechada: shablonni tanlaysiz, mahsulotlarni Excel’dan yoki birma-bir qo‘shasiz va to‘lovni ulaysiz.</p></div>
+        </details>
+        <details class="accordion-item" name="faq">
+          <summary class="accordion-head"><span>Karta shartmi?</span><svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /><path class="v" d="M12 5v14" /></svg></summary>
+          <div class="accordion-body"><p>Yo‘q. 14 kun bepul, karta so‘ralmaydi. Keyin oylik tarifni o‘zingiz tanlaysiz.</p></div>
+        </details>
+        <details class="accordion-item" name="faq">
+          <summary class="accordion-head"><span>O‘z domenimni ulasam bo‘ladimi?</span><svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /><path class="v" d="M12 5v14" /></svg></summary>
+          <div class="accordion-body"><p>Ha, «Biznes» tarifidan boshlab: domeningizni kiriting — sertifikat o‘zi ulanadi.</p></div>
+        </details>
+        <details class="accordion-item" name="faq">
+          <summary class="accordion-head"><span>Telegram bot qanday ishlaydi?</span><svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /><path class="v" d="M12 5v14" /></svg></summary>
+          <div class="accordion-body"><p>Do‘kon sozlamalarida botni ulaysiz: mahsulotlar, savat va to‘lov botda ham bo‘ladi.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="aloqa" aria-label="Aloqa">
+    <div class="narrow">
+      <div class="band-head"><h2 class="band-title">Aloqa.<span class="dim" style="display:block">Bugun javob beramiz.</span></h2></div>
+      <form class="form demo-form" id="contact-form">
+        <div class="notice" role="note"><svg data-icon="message-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><p>Do‘kon ochishda yordam kerakmi? Yozing — mutaxassis o‘zi qo‘ng‘iroq qiladi.</p></div>
+        <label class="field"><span class="field-label">Ism</span><input class="input" name="name" required placeholder="Ism va familiya"></label>
+        <label class="field"><span class="field-label">Telefon</span><input class="input" name="phone" type="tel" required placeholder="+998 90 000 00 00"></label>
+        <div class="field"><span class="field-label">Tarif</span>
+          <div class="segmented" role="group" aria-label="Tarif"><button type="button" aria-pressed="true">Boshlang‘ich</button><button type="button" aria-pressed="false">Biznes</button><button type="button" aria-pressed="false">Korporativ</button></div>
+        </div>
+        <label class="field"><span class="field-label">Savol <span class="optional">ixtiyoriy</span></span><textarea class="input" name="body" rows="3" placeholder="Qanday do‘kon ochmoqchisiz"></textarea></label>
+        <div><button class="btn btn-primary" type="submit">Yuborish</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+    <ol class="footnotes"><li>Raqamlar namuna uchun: Bozor — uzbtrust dizayn tizimi ko‘rgazmasi.</li></ol>
+    <nav class="sitefoot-dir" aria-label="Sayt xaritasi">
+      <div class="sitefoot-col"><h3 class="sitefoot-title">Bozor</h3><ul><li><a href="#imkoniyatlar">Imkoniyatlar</a></li><li><a href="#narxlar">Narxlar</a></li><li><a href="app.html">Kabinet</a></li></ul></div>
+      <div class="sitefoot-col"><h3 class="sitefoot-title">Yordam</h3><ul><li><a href="#savollar">Savollar</a></li><li><a href="#aloqa">Aloqa</a></li></ul></div>
+      <div class="sitefoot-col"><h3 class="sitefoot-title">Dizayn tizimi</h3><ul><li><a href="https://github.com/uzbtrust/design-system">GitHub</a></li><li><a href="https://github.com/uzbtrust/design-system/blob/main/docs/brand.md">Straight</a></li><li><a href="https://github.com/uzbtrust/design-system/blob/main/glass/README.md">Glass</a></li></ul></div>
+    </nav>
+    <div class="sitefoot-legal">
+      <p class="sitefoot-copy">© 2026 Bozor (namuna).</p>
+      <ul class="sitefoot-links"><li><a href="https://github.com/uzbtrust/design-system/blob/main/AGENTS.md">AI uchun</a></li></ul>
+      <a class="signature" href="https://github.com/uzbtrust/design-system"><span class="uzbtrust-mark" aria-hidden="true"></span>Dizayn: <strong>uzbtrust</strong></a>
+      <p class="sitefoot-locale">O‘zbekiston</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="about" aria-labelledby="about-title">
+  <div class="modal-frame">
+    <div class="modal-bar"><button class="modal-close" type="button" aria-label="Yopish"><svg data-icon="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="modal-content">
+      <p class="eyebrow">Bozor 2.0</p>
+      <h2 class="modal-title" id="about-title">Bitta joy — butun do‘kon.</h2>
+      <p class="copy-highlight"><strong>Mahsulot, to‘lov, yetkazish.</strong> Uch xizmatni ulash va kuzatish o‘rniga — bitta kabinet. <strong>Hisobot ertalab tayyor.</strong></p>
+      <ul class="stat-list"><li class="stat"><span class="stat-num">5 daqiqa</span><span class="stat-label">ro‘yxatdan o‘tish</span></li><li class="stat"><span class="stat-num">24/7</span><span class="stat-label">do‘kon ochiq</span></li></ul>
+      <p><a class="btn btn-primary" href="app.html">Kabinetni ochish</a></p>
+    </div>
+  </div>
+</dialog>
+<div class="toast-region" aria-live="polite"></div>
+</body>
+</html>

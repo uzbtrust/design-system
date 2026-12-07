@@ -13,6 +13,7 @@ Straight komponentlari o‘zi shisha bo‘ladi. Boshqa blok uchun — `.glass`:
 | Yuza | Qiymat |
 |---|---|
 | Karta: `card-tile`, `info-card`, `gallery-card`, `link-card`, `inset-list`, `empty`, `stats-table`, `chart`, `drop`, `.glass` | `--glass-card` + `--glass-blur` + `--glass-edge` |
+| Sayt bloklari: `tile`, `tile-hero`, `band-alt` · `ribbon`, `sitefoot` (oddiy `band` — shaffof) | `--glass-card` + blur · `--glass-bar` + blur |
 | Varaq va dialog: `sheet`, `modal-frame` | `--glass-sheet`, ichki karta — `--glass-sheet-card` (to‘liq rang) |
 | Yuqori va pastki panel · chap panel | `--glass-bar` · `--glass-rail`, 1px `--glass-line` |
 | Menyu, xabar (`toast`) | Straight’dagi `glass-solid` + blur 30px, `--glass-edge` |

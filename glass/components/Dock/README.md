@@ -36,6 +36,8 @@ panel o‘rnida; oddiy oynada tizim dock’i (yoki Windows vazifalar paneli) ko�
   oyna. Oddiy, kattalashtirilgan (tizim paneli ko‘rinadigan) oyna, telefon va planshet — chap panel. To‘liq ekrandan
   chiqqanda ham ishonchli: o‘lcham o‘zgargach yana tekshiriladi, dock rejimida har 2 soniyada sug‘urta.
 - AppShell’dan tashqaridagi `.dock` doim ko‘rinadi (sahifa pastiga joy qoldiriladi).
+- Majburan: `<html data-dock-mode="on">` — AppShell’da Dock doim (ko‘rgazma, kiosk), `"off"` — hech qachon. Atribut
+  o‘zgarsa darhol qo‘llanadi.
 - Yig‘ilgan oynalar ([Window](../Window)) o‘ng chetda, ajratuvchidan keyin; rejim almashsa yorliq ko‘rinadigan
   tokchaga ko‘chadi.
 

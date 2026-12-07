@@ -15,6 +15,9 @@ Har qanday ish uchun yagona vizual til: sayt, veb-ilova, PDF hujjat, taqdimot, r
 Glass — Straight’ning ustidagi qatlam (Fazo Task dizayni): rang, shrift, komponentlar va muallif belgisi bir xil.
 Tizim nomi aytilmasa — Straight.
 
+Farqni ko‘rish: **[uzbtrust-design-system.vercel.app](https://uzbtrust-design-system.vercel.app)** — bitta mock sayt
+chapda Straight’da, o‘ngda Glass’da, sinxron ishlaydi ([demo/](demo)).
+
 ## Tez boshlash
 
 Namunalarni brauzerda ko‘rish: [uzbtrust.github.io/design-system](https://uzbtrust.github.io/design-system/)
@@ -73,6 +76,7 @@ Har bir ishga muallif belgisi — yulduz va nik — qo‘yiladi va olib tashlanm
 | `assets/Logos` · `Icons` · `Marks` | Logo (PNG), 48 ta Lucide ikoni (SVG), mahsulot belgisi namunalari |
 | `examples/site.html` | To‘liq sayt namunasi |
 | `scripts/build.py` | `dist/` ni qayta yig‘adi (Straight va Glass) |
+| `demo/` · `scripts/demo.py` · `vercel.json` | Ko‘rgazma: mock sayt ikki tizimda yonma-yon (Vercel) |
 | `LICENSE` · `NOTICE.md` | CC BY 4.0 matni; muallifni ko‘rsatish shakli va istisnolar |
 
 ## Komponentlar

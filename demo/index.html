@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uzbtrust — Straight va Glass</title>
+<meta name="description" content="uzbtrust dizayn tizimi: bitta mock sayt ikki tizimda — chapda Straight, o‘ngda Glass. Bir xil ishlaydi, farqi ko‘rinadi.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/Logos/uzbtrust-logo.png">
+<link rel="icon" type="image/svg+xml" href="assets/Logos/uzbtrust-logo.svg">
+<script>document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</script>
+<link rel="stylesheet" href="dist/uzbtrust.css">
+<style>
+  /* Taqqoslash qobig‘i: yuqorida boshqaruv, ostida teng ikki yarim. Ranglar va o‘lchamlar — tizim tokenlari. */
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--bg-sunk); }
+  .cmp-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    padding: 10px 18px; border-bottom: 1px solid var(--line-soft); background: var(--glass-nav);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  }
+  .cmp-brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+  .cmp-brand .wordmark { min-height: 0; }
+  .cmp-brand small { color: var(--fg-3); font-size: 13px; white-space: nowrap; }
+  .cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .cmp-controls .segmented button { height: 28px; padding: 0 12px; font-size: 12.5px; }
+  .cmp-ctl { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-3); font-size: 12px; font-weight: 600; }
+  .cmp { display: grid; grid-template-columns: 1fr 1px 1fr; flex: 1; min-height: 0; }
+  .cmp-divider { background: var(--line); }
+  .cmp-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .cmp-label { display: flex; align-items: baseline; gap: 8px; padding: 10px 16px 8px; }
+  .cmp-label strong { font-size: 15px; font-weight: 600; }
+  .cmp-label small { color: var(--fg-3); font-size: 13px; }
+  .cmp-label a { margin-left: auto; font-size: 13px; }
+  .cmp-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .cmp-stage iframe {
+    position: absolute; top: 0; left: 0; border: 0; background: var(--bg);
+    transform-origin: 0 0;
+  }
+  .cmp[data-device="phone"] .cmp-stage iframe {
+    border-radius: 44px;
+    box-shadow: 0 0 0 10px #1d1d1f, 0 0 0 11px var(--line), var(--shadow-lg);
+  }
+  .cmp-note { padding: 0 16px 10px; color: var(--fg-3); font-size: 12px; }
+  @media (max-width: 760px) {
+    .cmp-brand small, .cmp-ctl span { display: none; }
+    .cmp-label { padding: 8px 10px 6px; }
+  }
+</style>
+</head>
+<body>
+<header class="cmp-bar">
+  <div class="cmp-brand">
+    <a class="wordmark" href="https://github.com/uzbtrust/design-system"><span class="uzbtrust-mark" aria-hidden="true"></span><span class="wordmark-text">uzbtrust</span></a>
+    <small>Bitta sayt, ikki tizim — bir xil ishlaydi</small>
+  </div>
+  <div class="cmp-controls">
+    <div class="cmp-ctl"><span>Sahifa</span>
+      <div class="segmented" role="group" aria-label="Sahifa" data-ctl="page">
+        <button type="button" aria-pressed="true" data-value="site">Sayt</button>
+        <button type="button" aria-pressed="false" data-value="app">Kabinet</button>
+      </div>
+    </div>
+    <div class="cmp-ctl"><span>Ekran</span>
+      <div class="segmented" role="group" aria-label="Ekran" data-ctl="device">
+        <button type="button" aria-pressed="true" data-value="desktop">Kompyuter</button>
+        <button type="button" aria-pressed="false" data-value="phone">Telefon</button>
+      </div>
+    </div>
+    <div class="cmp-ctl"><span>Mavzu</span>
+      <div class="segmented" role="group" aria-label="Mavzu" data-ctl="theme">
+        <button type="button" aria-pressed="false" data-value="light">Yorug‘</button>
+        <button type="button" aria-pressed="false" data-value="dark">Qorong‘i</button>
+      </div>
+    </div>
+    <div class="cmp-ctl"><span>Glass Dock</span>
+      <div class="segmented" role="group" aria-label="Glass Dock" data-ctl="dock">
+        <button type="button" aria-pressed="true" data-value="auto">Avto</button>
+        <button type="button" aria-pressed="false" data-value="on">Doim</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="cmp" data-device="desktop">
+  <section class="cmp-pane" aria-label="Straight">
+    <div class="cmp-label"><strong>Straight</strong><small>standart · tekis yuzalar</small><a class="link-more" href="straight/site.html" data-open-full="straight" target="_blank" rel="noopener">Alohida ochish</a></div>
+    <div class="cmp-stage"><iframe title="Straight" data-system="straight" src="straight/site.html"></iframe></div>
+  </section>
+  <div class="cmp-divider" aria-hidden="true"></div>
+  <section class="cmp-pane" aria-label="Glass">
+    <div class="cmp-label"><strong>Glass</strong><small>tirik fon · shisha · macOS oynalari</small><a class="link-more" href="glass/site.html" data-open-full="glass" target="_blank" rel="noopener">Alohida ochish</a></div>
+    <div class="cmp-stage"><iframe title="Glass" data-system="glass" src="glass/site.html"></iframe></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  // Ikki yarim bir xil ishlaydi: aylantirish, sahifa, mavzu, kabinet bo‘limi va oynalar sinxron.
+  const frames = [...document.querySelectorAll("iframe[data-system]")];
+  const main = document.querySelector(".cmp");
+  const other = (f) => frames.find((x) => x !== f);
+  const state = {
+    page: "site",
+    device: matchMedia("(max-width: 760px)").matches ? "phone" : "desktop",
+    theme: document.documentElement.dataset.theme,
+    dock: "auto",
+  };
+  const DESKTOP = 1280;
+  const PHONE = { w: 390, h: 844 };
+
+  /* ---- Boshqaruv: segmentlar ---- */
+  function segmented(root) {
+    const ind = document.createElement("span");
+    ind.className = "segmented-ind";
+    ind.setAttribute("aria-hidden", "true");
+    root.prepend(ind);
+    const measure = () => {
+      const a = root.querySelector("[aria-pressed='true']");
+      if (!a || !a.offsetWidth) return root.classList.remove("is-measured");
+      ind.style.transform = `translateX(${a.offsetLeft}px)`;
+      ind.style.width = `${a.offsetWidth}px`;
+      root.classList.add("is-measured");
+    };
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      set(root.dataset.ctl, b.dataset.value);
+    });
+    root.measure = measure;
+    new ResizeObserver(measure).observe(root);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("is-animated")));
+  }
+  const controls = [...document.querySelectorAll("[data-ctl]")];
+  controls.forEach(segmented);
+  function show(ctl, value) {
+    const root = controls.find((c) => c.dataset.ctl === ctl);
+    root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === value)));
+    root.measure();
+  }
+
+  function set(ctl, value) {
+    state[ctl] = value;
+    show(ctl, value);
+    if (ctl === "page") frames.forEach((f) => go(f, value));
+    if (ctl === "device") layout();
+    if (ctl === "theme") {
+      document.documentElement.dataset.theme = value;
+      frames.forEach(applyTheme);
+    }
+    if (ctl === "dock") applyDock(frames[1]);
+  }
+
+  /* ---- Sahifa: straight/<page>.html ↔ glass/<page>.html ---- */
+  const pageOf = (f) => {
+    try {
+      return (f.contentWindow.location.pathname.split("/").pop() || "site.html").replace(".html", "");
+    } catch (e) {
+      return null;
+    }
+  };
+  function go(f, page) {
+    const url = `${f.dataset.system}/${page}.html`;
+    if (pageOf(f) !== page) f.src = url;
+    document.querySelector(`[data-open-full="${f.dataset.system}"]`).href = url;
+  }
+
+  /* ---- Mavzu va Dock ---- */
+  function applyTheme(f) {
+    try {
+      const root = f.contentDocument.documentElement;
+      if (root.dataset.theme !== state.theme) root.dataset.theme = state.theme;
+    } catch (e) {}
+  }
+  function applyDock(f) {
+    try {
+      const root = f.contentDocument.documentElement;
+      if (state.dock === "on") root.setAttribute("data-dock-mode", "on");
+      else root.removeAttribute("data-dock-mode");
+    } catch (e) {}
+  }
+
+  /* ---- Joylashuv: kompyuter — 1280px sahifa kichraytirib; telefon — 390×844 qurilma ---- */
+  function layout() {
+    main.dataset.device = state.device;
+    frames.forEach((f) => {
+      const stage = f.parentElement;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (state.device === "desktop") {
+        const width = Math.max(DESKTOP, w);
+        const scale = Math.min(1, w / width);
+        f.style.width = `${width}px`;
+        f.style.height = `${h / scale}px`;
+        f.style.transform = `scale(${scale})`;
+      } else {
+        const scale = Math.min(1, (h - 40) / PHONE.h, (w - 40) / PHONE.w);
+        f.style.width = `${PHONE.w}px`;
+        f.style.height = `${PHONE.h}px`;
+        const x = (w - PHONE.w * scale) / 2;
+        const y = Math.max(16, (h - PHONE.h * scale) / 2);
+        f.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      }
+    });
+  }
+  new ResizeObserver(layout).observe(main);
+
+  /* ---- Sinxron: har yuklanishda yarimga ulanadi ---- */
+  // Aylantirishni boshlagan yarim — manba: ikkinchisining (o‘zimiz qo‘zg‘atgan) hodisalari 150 ms e’tiborsiz qoladi.
+  let source = null;
+  let until = 0;
+  function wire(f) {
+    let win, doc;
+    try {
+      win = f.contentWindow;
+      doc = f.contentDocument;
+    } catch (e) {
+      return;
+    }
+    applyTheme(f);
+    if (f.dataset.system === "glass") applyDock(f);
+    const page = pageOf(f);
+    if (page && page !== state.page) {
+      // Yarim ichidagi havola bosildi: ikkinchisi ham o‘sha sahifaga.
+      state.page = page;
+      show("page", page);
+      go(other(f), page);
+    }
+    win.addEventListener(
+      "scroll",
+      () => {
+        const now = performance.now();
+        if (now < until && source !== f) return;
+        source = f;
+        until = now + 150;
+        const o = other(f).contentWindow;
+        const se = doc.scrollingElement;
+        const oe = o.document.scrollingElement;
+        const ratio = se.scrollTop / Math.max(1, se.scrollHeight - se.clientHeight);
+        o.scrollTo(0, ratio * Math.max(0, oe.scrollHeight - oe.clientHeight));
+      },
+      { passive: true },
+    );
+    new MutationObserver(() => {
+      const t = doc.documentElement.dataset.theme;
+      if (t && t !== state.theme) set("theme", t);
+    }).observe(doc.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mirror = (type, fn) =>
+      doc.addEventListener(type, (e) => {
+        const api = other(f).contentWindow.bozor;
+        if (api) fn(api, e.detail);
+      });
+    mirror("bozor:view", (api, d) => api.selectView(d.view));
+    mirror("bozor:open", (api, d) => api.open(d.id));
+    mirror("bozor:close", (api, d) => api.close(d.id));
+  }
+  frames.forEach((f) => f.addEventListener("load", () => wire(f)));
+
+  show("theme", state.theme);
+  show("device", state.device);
+  layout();
+})();
+</script>
+</body>
+</html>

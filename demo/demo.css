@@ -1,0 +1,39 @@
+/* Bozor ko‘rgazmasi: faqat shu mock saytga tegishli joylashuv — ranglar va o‘lchamlar tizim tokenlaridan. */
+.demo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tile-media .demo-mini {
+  width: min(440px, calc(100% - 44px));
+  margin: 0 auto 56px;
+  text-align: left;
+}
+.tile-media .demo-mini .row-open {
+  cursor: default;
+}
+.tile-media .demo-steps {
+  width: min(420px, calc(100% - 44px));
+  margin: 0 auto 72px;
+}
+.tile-media .stat-list {
+  justify-content: center;
+  margin: 0 auto 64px;
+}
+.intro .stat-list {
+  margin-top: var(--s-7);
+}
+.chapternav {
+  margin-bottom: var(--s-7);
+}
+.demo-form {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+}
+.page [data-section] {
+  margin-top: var(--s-6);
+}
+.page .toolbar {
+  margin: 20px 0 16px;
+}

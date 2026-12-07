@@ -39,8 +39,10 @@
     const onlyTop = (s.availTop || 0) >= s.height - s.availHeight - 2;
     return h >= s.height - 4 || h > s.availHeight + 4 || (onlyTop && h >= s.availHeight - 4);
   }
+  /** `<html data-dock-mode="on">` — Dock doim, `"off"` — hech qachon (masalan, ko‘rgazma yoki kiosk); aks holda o‘zi. */
   function updateDock() {
-    const on = dockMode();
+    const force = root.getAttribute("data-dock-mode");
+    const on = force === "on" ? true : force === "off" ? false : dockMode();
     if (root.hasAttribute("data-dock") === on) return;
     root.toggleAttribute("data-dock", on);
     window.dispatchEvent(new Event(DOCK_EVENT));
@@ -62,6 +64,7 @@
   );
   // Sug‘urta: hodisa umuman kelmasa ham dock rejimida har 2 soniyada qayta tekshiriladi (faqat brauzer ichida).
   setInterval(() => root.hasAttribute("data-dock") && updateDock(), 2000);
+  new MutationObserver(updateDock).observe(root, { attributes: true, attributeFilter: ["data-dock-mode"] });
 
   /* ==== 2 · Zaif qurilma ===================================================================================
      Xotira 2 GB va kam bo‘lsa yoki aylantirish paytida kadrlar ikki marta ketma-ket sekin bo‘lsa (o‘rtacha > 26 ms) —
@@ -401,9 +404,9 @@ void main(){gl_FragColor=vec4(dots(gl_FragCoord.xy),1.);}`;
 
   /* Fon ustidagi yuzalar (lentalar ularning ostidan o‘tadi) va oddiy matn (lentalar uning atrofidan aylanadi). */
   const SURFACES =
-    ".glass, .card-tile, .info-card, .gallery-card, .link-card, .inset-list, .empty, .stats-table, .chart, .drop, .sheet, .modal-frame, .menu, .toast, .rail, .tabbar, .topbar, .dock";
+    ".glass, .card-tile, .info-card, .gallery-card, .link-card, .inset-list, .empty, .stats-table, .chart, .drop, .sheet, .modal-frame, .menu, .toast, .rail, .tabbar, .topbar, .dock, .tile, .band-alt, .ribbon, .sitefoot, .globalnav, .localnav";
   const TEXT =
-    "main :is(h1, h2, h3, h4, p, .facts > *, .segmented, .toolbar, .page-actions, .pill-field, small, time), footer :is(p, .signature)";
+    "main :is(h1, h2, h3, h4, p, .facts > *, .stat, .segmented, .toolbar, .page-actions, .pill-field, .accordion-head, .chapternav-link, small, time), footer :is(p, .signature)";
 
   function installBackdrop() {
     if (root.dataset.glassBg === "off" || !document.body) return;

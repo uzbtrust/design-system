@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 scripts/build.py && python3 scripts/demo.py",
+  "outputDirectory": "demo-build",
+  "installCommand": "",
+  "framework": null,
+  "cleanUrls": false
+}

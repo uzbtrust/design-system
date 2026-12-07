@@ -5383,6 +5383,29 @@ html[data-glass-bg] body {
   background: var(--glass-inner);
   box-shadow: var(--glass-edge);
 }
+/* Sayt bloklari: Straight’da to‘liq fon (bg-alt) — Glass’da shisha, orqasida fon lentalari ko‘rinadi. Oddiy `band`
+   o‘zi shaffof; kulrang `band-alt`, promo `tile`, e’lon tasmasi va footer — shisha. */
+:is(.tile, .tile-hero, .band-alt),
+.tile[data-theme] {
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+:is(.tile, .tile-hero),
+.tile[data-theme] {
+  box-shadow: var(--glass-edge);
+}
+:is(.ribbon, .sitefoot) {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.sitefoot {
+  box-shadow: 0 -1px 0 var(--glass-line);
+}
+.login {
+  background: transparent;
+}
 /* Varaq va dialog: chap panel bilan bir xil material; ichki kartalar to‘liq rang. Orqa parda yengilroq. */
 :is(.sheet, .modal-frame) {
   --sheet-card: var(--glass-sheet-card);
